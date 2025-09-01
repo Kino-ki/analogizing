@@ -1,27 +1,45 @@
 import { groq } from "next-sanity";
-import { ProjectTypes } from "@/types/projectTypes";
+import { ProjectBySlug, ProjectTypes } from "@/types/projectTypes";
 import { client } from "../client";
 
+const options = { next: { revalidate: 30 } };
+// GET ALL
 export async function gettexts(): Promise<ProjectTypes[]> {
-  const options = { next: { revalidate: 30 } };
-
   const res = await client.fetch(
     groq`*[_type == "1d"] {
-  _id,
-  _createdAt
+
   title,
-  slug,
-  displayTitle,
+  "slug"  : slug.current,
   creationDate,
   categories,
-  thumbnailImage,
+  "thumbnailImage" : bookimage.asset -> url,
   shortDescription,
-  projectImage,
-  longDescription,
-  credits,
+
         }`,
     {},
     options
   );
+  return res;
+}
+
+// GET BY SLUG
+
+export async function gettextbyslug(slug: string): Promise<ProjectBySlug> {
+  const res = await client.fetch(
+    groq`*[_type == "1d" && slug.current == $slug[0] ] {
+
+  title,
+  "slug"  : slug.current,
+  displayTitle,
+  creationDate,
+  categories,
+  "projectImage" : bookimage.asset -> url,
+  longDescription,
+  credits,
+        }`,
+    { slug },
+    options
+  );
+
   return res;
 }

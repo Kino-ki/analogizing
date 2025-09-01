@@ -5,11 +5,21 @@ export type ProjectTypes = {
   _createdAt: Date;
   title: string;
   slug: string;
-  displayTitle: boolean;
   creationDate: string;
   categories: string;
   thumbnailImage: string;
   shortDescription: PortableTextBlock[];
+
+};
+
+export type ProjectBySlug = {
+  _id: string;
+  _createdAt: Date;
+  title: string;
+  slug: string;
+  displayTitle: boolean;
+  creationDate: string;
+  categories: string;
   projectImage: string;
   longDescription: PortableTextBlock[];
   credits: string;
