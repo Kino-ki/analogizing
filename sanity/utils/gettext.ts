@@ -12,7 +12,7 @@ export async function gettexts(): Promise<ProjectTypes[]> {
   "slug"  : slug.current,
   creationDate,
   categories,
-  "thumbnailImage" : bookimage.asset -> url,
+  "thumbnailImage" : thumbnailImage.asset -> url,
   shortDescription,
 
         }`,
@@ -33,7 +33,7 @@ export async function gettextbyslug(slug: string): Promise<ProjectBySlug> {
   displayTitle,
   creationDate,
   categories,
-  "projectImage" : bookimage.asset -> url,
+  "projectImage" : projectImage.asset -> url,
   longDescription,
   credits,
         }`,

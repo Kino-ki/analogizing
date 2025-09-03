@@ -1,26 +1,41 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #E5E5E5;
+  --foreground: #000000;
+}
+@font-face {
+  font-family: Urbanist;
+    font-style: normal;
+  font-weight: 200 700;
+  font-display: swap;
+  src: url("/fonts/Urbanist-VariableFont_wght.ttf");
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@font-face {
+  font-family: Campton;
+    font-style: normal;
+  font-weight: 200 700;
+  font-display: swap;
+  src: url("/fonts/FontsFree-Net-Campton3.ttf");
+}
+
+@theme  {
+--color-darkgrey : #908D8D;
+--color-linegrey : #C3C0C0;
+--font-urbanist : Urbanist;
+--font-campton : Campton
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #E5E5E5;
+    --foreground: #000000;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }
+ 

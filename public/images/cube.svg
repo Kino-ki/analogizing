@@ -1,0 +1,15 @@
+<svg width="308" height="306" viewBox="0 0 308 306" fill="none" xmlns="http://www.w3.org/2000/svg">
+<line x1="81.1812" y1="7.98047" x2="303.101" y2="7.98047" stroke="black" stroke-width="4"/>
+<path d="M2.73291 305.328L2.73291 91.0563" stroke="black" stroke-width="4"/>
+<line x1="81.1826" y1="4.19141" x2="81.1826" y2="218.462" stroke="black" stroke-width="4"/>
+<line y1="-2" x2="115.272" y2="-2" transform="matrix(0.681369 -0.73194 0.755247 0.65544 7.2666 301.863)" stroke="black" stroke-width="4"/>
+<line x1="81.1812" y1="218.391" x2="307.099" y2="218.391" stroke="black" stroke-width="4"/>
+<path d="M305.098 220.391L305.098 6.11957" stroke="black" stroke-width="4"/>
+<line y1="-2" x2="122.053" y2="-2" transform="matrix(0.681369 -0.73194 0.755248 0.65544 224.57 95.3008)" stroke="black" stroke-width="4"/>
+<path d="M223.691 303.81L306.426 214.688" stroke="black" stroke-width="4"/>
+<line x1="225.127" y1="301.539" x2="3.20799" y2="301.539" stroke="black" stroke-width="4"/>
+<line x1="223.821" y1="305.328" x2="223.821" y2="91.0529" stroke="black" stroke-width="4"/>
+<line y1="-2" x2="119.408" y2="-2" transform="matrix(0.681369 -0.73194 0.755247 0.655439 5.20752 94.918)" stroke="black" stroke-width="4"/>
+<line x1="3.20947" y1="94.8477" x2="225.129" y2="94.8476" stroke="black" stroke-width="4"/>
+<rect x="307.104" y="0.328125" width="3.86074" height="7.9971" transform="rotate(90 307.104 0.328125)" fill="#E5E5E5"/>
+</svg>
