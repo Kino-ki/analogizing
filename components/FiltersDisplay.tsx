@@ -27,11 +27,6 @@ export default function FiltersDisplay({
     "3": "obj",
   };
 
-  const CATEGORY_MAP: Record<string, string> = {
-    poetry: "poésie",
-    translation: "traduction littéraire",
-    essays: "essais",
-  };
 
   useEffect(() => {
     const foundKey = Object.keys(PATH_MAP).find((key) =>

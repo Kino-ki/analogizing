@@ -1,3 +1,5 @@
+"use client";
+import { useEffect, useState } from "react";
 import FiltersDisplay from "./FiltersDisplay";
 import {
   getimgfilters,
@@ -9,25 +11,37 @@ type FiltersParentProps = {
   setSelectedFilter: React.Dispatch<React.SetStateAction<string>>;
 };
 
-export default async function FiltersParent({
+export default function FiltersParent({
   setSelectedFilter,
 }: FiltersParentProps) {
-  const txt: string[] = await gettxtfilters();
-  const txtfilters: string[] = [...txt, "txt"];
-  const img: string[] = await getimgfilters();
-  const imgfilters: string[] = [...img, "img"];
+  const [filters, setFilters] = useState<{
+    txt: string[];
+    img: string[];
+    obj: string[];
+  } | null>(null);
 
-  const obj: string[] = await getobjfilters();
-  const objfilters: string[] = [...obj, "obj"];
+  console.log(filters?.txt);
 
-  console.log(txtfilters);
+  useEffect(() => {
+    async function loadFilters() {
+      const txt = await gettxtfilters();
+      console.log(txt);
+
+      const img = await getimgfilters();
+      const obj = await getobjfilters();
+      setFilters({
+        txt: [...txt, "txt"],
+        img: [...img, "img"],
+        obj: [...obj, "obj"],
+      });
+    }
+    loadFilters();
+  }, []);
+  if (!filters) return <div></div>;
 
   return (
     <div>
-      <FiltersDisplay
-        filters={{ txt: txtfilters, img: imgfilters, obj: objfilters }}
-        setSelectedFilter={setSelectedFilter}
-      />
+      <FiltersDisplay filters={filters} setSelectedFilter={setSelectedFilter} />
     </div>
   );
 }
