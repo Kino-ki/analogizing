@@ -24,12 +24,12 @@ export default function HomePgae() {
   return (
     <div className="flex flex-col">
       <section className="h-[100vh] flex flex-col justify-end  w-full bg-[url(/images/bghome.svg)] bg-contain bg-center bg-no-repeat ">
-        <div className="flex justify-between px-10 font-urbanist">
-          <div className=" flex flex-col gap-8 justify-center pb-[5rem] ">
+        <div className="flex justify-between px-10 font-urbanist pb-[5rem] ">
+          <div className=" flex flex-col gap-8 justify-center ">
             <h1 className="text-8xl">Analogizing</h1>
             <h2 className="text-4xl px-10"> Loïs Crémier</h2>
           </div>
-          <h3 className="text-darkgrey flex flex-col justify-center text-4xl px-10">
+          <h3 className="text-darkgrey flex flex-col justify-end text-4xl px-10">
             analogizing@gmail.com
           </h3>
         </div>

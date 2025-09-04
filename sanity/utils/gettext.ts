@@ -7,9 +7,11 @@ const options = { next: { revalidate: 30 } };
 export async function gettexts(): Promise<ProjectTypes[]> {
   const res = await client.fetch(
     groq`*[_type == "1d"] {
-
+      _id,
+      _createdAt,
   title,
   "slug"  : slug.current,
+  displayTitle,
   creationDate,
   categories,
   "thumbnailImage" : thumbnailImage.asset -> url,
@@ -24,10 +26,11 @@ export async function gettexts(): Promise<ProjectTypes[]> {
 
 // GET BY SLUG
 
-export async function gettextbyslug(slug: string): Promise<ProjectBySlug> {
+export async function gettextdetails(): Promise<ProjectBySlug[]> {
   const res = await client.fetch(
-    groq`*[_type == "1d" && slug.current == $slug[0] ] {
-
+    groq`*[_type == "1d"  ] {
+  _id,
+  _createdAt,
   title,
   "slug"  : slug.current,
   displayTitle,
@@ -37,7 +40,7 @@ export async function gettextbyslug(slug: string): Promise<ProjectBySlug> {
   longDescription,
   credits,
         }`,
-    { slug },
+    {},
     options
   );
 

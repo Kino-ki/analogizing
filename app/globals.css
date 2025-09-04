@@ -21,6 +21,7 @@
 }
 
 @theme  {
+--color-lightgrey : #E5E5E5;
 --color-darkgrey : #908D8D;
 --color-linegrey : #C3C0C0;
 --font-urbanist : Urbanist;
