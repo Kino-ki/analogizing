@@ -36,7 +36,7 @@ export default function TxtDisplay({ galleryData }: TxtDisplayProps) {
 
   return (
     <div className="   w-full flex justify-center ">
-      <div className=" grid grid-cols-4 gap-[3rem] w-[90%] ">
+      <div className=" grid grid-cols-5 gap-[3rem] w-[90%] ">
         {galleryData.map((data, i) => (
           <Link key={i} href={`/works/1D/#${data.slug}`}>
             <div

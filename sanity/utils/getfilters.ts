@@ -5,7 +5,7 @@ const options = { next: { revalidate: 30 } };
 
 export async function gettxtfilters(): Promise<string[]> {
   const res: string[] = await client.fetch(
-    groq`array::unique(*[_type == "1d"].categories[])`,
+    groq`array::unique(*[_type == "1d"].categories[])[defined(@)] `,
     {},
     options
   );
@@ -14,7 +14,7 @@ export async function gettxtfilters(): Promise<string[]> {
 }
 export async function getimgfilters(): Promise<string[]> {
   const res: string[] = await client.fetch(
-    groq`array::unique(*[_type == "2d"].categories[])`,
+    groq`array::unique(*[_type == "2d"].categories[])[defined(@)]  `,
     {},
     options
   );
@@ -23,7 +23,7 @@ export async function getimgfilters(): Promise<string[]> {
 }
 export async function getobjfilters(): Promise<string[]> {
   const res: string[] = await client.fetch(
-    groq`array::unique(*[_type == "3d"].categories[])`,
+    groq`array::unique(*[_type == "3d"].categories[])[defined(@)] `,
     {},
     options
   );

@@ -5,15 +5,28 @@ import {
   gettxtfilters,
 } from "@/sanity/utils/getfilters";
 
-export default async function FiltersParent() {
-  const txtfilters: string[] = await gettxtfilters();
-  const imgfilters: string[] = await getimgfilters();
-  const objfilters: string[] = await getobjfilters();
+type FiltersParentProps = {
+  setSelectedFilter: React.Dispatch<React.SetStateAction<string>>;
+};
+
+export default async function FiltersParent({
+  setSelectedFilter,
+}: FiltersParentProps) {
+  const txt: string[] = await gettxtfilters();
+  const txtfilters: string[] = [...txt, "txt"];
+  const img: string[] = await getimgfilters();
+  const imgfilters: string[] = [...img, "img"];
+
+  const obj: string[] = await getobjfilters();
+  const objfilters: string[] = [...obj, "obj"];
+
+  console.log(txtfilters);
 
   return (
     <div>
       <FiltersDisplay
         filters={{ txt: txtfilters, img: imgfilters, obj: objfilters }}
+        setSelectedFilter={setSelectedFilter}
       />
     </div>
   );
