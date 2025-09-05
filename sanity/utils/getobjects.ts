@@ -8,30 +8,31 @@ const options = { next: { revalidate: 30 } };
 
 export async function getobjects(): Promise<ProjectTypes[]> {
   const res = await client.fetch(
-    groq`*[_type == "3d"] {
+    groq`*[_type == "3d"]  | order(_createdAt desc) {
   _id,
-  _createdAt
+  _createdAt,
   title,
   "slug"  : slug.current,
   displayTitle,
   creationDate,
   categories,
-  "thumbnailImage" : thumbnailImageImage.asset -> url,
+  "thumbnailImage" : thumbnailImage.asset -> url,
   shortDescription,
         }`,
     {},
     options
   );
+
   return res;
 }
 
 // GET BY SLUG
 
-export async function getobjectsbyslug(slug: string): Promise<ProjectBySlug> {
+export async function getobjectdetails(): Promise<ProjectBySlug[]> {
   const res = await client.fetch(
-    groq`*[_type == "3d" && slug.current == $slug[0] ] {
+    groq`*[_type == "3d"]   | order(_createdAt desc){
   _id,
-  _createdAt
+  _createdAt,
   title,
   "slug"  : slug.current,
   displayTitle,
@@ -41,7 +42,7 @@ export async function getobjectsbyslug(slug: string): Promise<ProjectBySlug> {
   longDescription,
   credits,
         }`,
-    { slug },
+    {},
     options
   );
 

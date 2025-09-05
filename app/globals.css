@@ -25,7 +25,8 @@
 --color-darkgrey : #908D8D;
 --color-linegrey : #C3C0C0;
 --font-urbanist : Urbanist;
---font-campton : Campton
+--font-campton : Campton;
+
 }
 
 @media (prefers-color-scheme: dark) {

@@ -1,14 +1,20 @@
-import ImgDisplay from "@/components/ImgDisplay";
+import GalleryLayout from "@/components/GalleryLayout";
+import { getimgfilters } from "@/sanity/utils/getfilters";
 import { getimages } from "@/sanity/utils/getimages";
 import { ProjectTypes } from "@/types/projectTypes";
 
-export default async function ImgGallery() {
+export default async function TxtGalleryLayout() {
   const galleryData: ProjectTypes[] = await getimages();
-  console.log("galleryData", galleryData);
+  const img: string[] = await getimgfilters();
+  const imgfilters: string[] = [...img, "img"];
 
   return (
     <div>
-      <ImgDisplay galleryData={galleryData} />
+      <GalleryLayout
+        categories={imgfilters}
+        galleryData={galleryData}
+        galleryType="2D"
+      />
     </div>
   );
 }

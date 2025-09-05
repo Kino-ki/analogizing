@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import NavigationGal from "@/components/NavigationGal";
+import MenuDesktop from "@/components/MenuDesktop";
 
 export const metadata: Metadata = {
   title: "Analogizing",
@@ -13,9 +15,16 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="font-campton md:text-2xl ">
+      <body className="font-campton md:text-2xl relative ">
         <div id="smooth-wrapper relative">
-          <header className="fixed top-0 right-3">burger menu</header>
+          <header className="">
+            <div className="fixed top-8 left-0 z-40">
+              <NavigationGal />
+            </div>
+            <div className="fixed top-4 right-1 z-40">
+              <MenuDesktop />
+            </div>
+          </header>
           <div id="smooth-content">
             <main>{children}</main>
           </div>

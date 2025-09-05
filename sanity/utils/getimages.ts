@@ -8,9 +8,9 @@ const options = { next: { revalidate: 30 } };
 
 export async function getimages(): Promise<ProjectTypes[]> {
   const res = await client.fetch(
-    groq`*[_type == "2d"] {
-  // _id,
-  // _createdAt
+    groq`*[_type == "2d"]  | order(_createdAt desc){
+  _id,
+  _createdAt,
   title,
   "slug"  : slug.current,
   displayTitle,
@@ -27,11 +27,11 @@ export async function getimages(): Promise<ProjectTypes[]> {
 
 // GET BY SLUG
 
-export async function getimgbyslug(slug: string): Promise<ProjectBySlug> {
+export async function getimagedetails(): Promise<ProjectBySlug[]> {
   const res = await client.fetch(
-    groq`*[_type == "2d" && slug.current == $slug[0] ] {
-  // _id,
-  // _createdAt
+    groq`*[_type == "2d"]  | order(_createdAt desc) {
+  _id,
+  _createdAt,
   title,
   "slug"  : slug.current,
   displayTitle,
@@ -41,7 +41,7 @@ export async function getimgbyslug(slug: string): Promise<ProjectBySlug> {
   longDescription,
   credits,
         }`,
-    { slug },
+    {},
     options
   );
 

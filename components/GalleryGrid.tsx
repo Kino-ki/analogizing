@@ -9,12 +9,16 @@ import Image from "next/image";
 import Link from "next/link";
 
 type TxtDisplayProps = {
-  galleryData: ProjectTypes[];
+  artworks: ProjectTypes[];
+  galleryType: string;
 };
 
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
 
-export default function TxtDisplay({ galleryData }: TxtDisplayProps) {
+export default function GalleryGrid({
+  artworks,
+  galleryType,
+}: TxtDisplayProps) {
   const [isHovered, setIsHovered] = useState<string | null>(null);
   useEffect(() => {
     const smoother = ScrollSmoother.create({
@@ -36,22 +40,25 @@ export default function TxtDisplay({ galleryData }: TxtDisplayProps) {
 
   return (
     <div className="   w-full flex justify-center ">
-      <div className=" grid grid-cols-5 gap-[3rem] w-[90%] ">
-        {galleryData.map((data, i) => (
-          <Link key={i} href={`/works/1D/#${data.slug}`}>
+      <div className=" grid grid-cols-5 gap-[3rem] w-[95%]  ">
+        {artworks.map((data, i) => (
+          <Link key={i} href={`/works/${galleryType}/#${data.slug}`}>
             <div
               onMouseEnter={() => handleMouseEnter(data._id)}
               onMouseLeave={handleMouseLeave}
               className="h-fit w-fit relative overflow-hidden"
             >
-              <Image
-                src={data.thumbnailImage}
-                width={300}
-                height={988}
-                alt={data.title}
-              />
+              <div className="w-[18.2794rem] h-[26.25rem] ">
+                <Image
+                  src={data.thumbnailImage}
+                  // width={300}
+                  // height={988}
+                  fill
+                  alt={data.title}
+                />
+              </div>
               <div
-                className={`
+                className={` 
               absolute inset-0 bg-lightgrey/95 flex items-start justify-start p-4 
               transform transition-transform duration-200 ease-initial
               ${isHovered === data._id ? "translate-x-0" : "-translate-x-full"}

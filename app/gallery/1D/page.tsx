@@ -1,15 +1,20 @@
-import TxtDisplay from "@/components/txt/TxtGalleryDisplay";
+import GalleryLayout from "@/components/GalleryLayout";
+import { gettxtfilters } from "@/sanity/utils/getfilters";
 import { gettexts } from "@/sanity/utils/gettext";
 import { ProjectTypes } from "@/types/projectTypes";
 
-export default async function TxtGallery() {
+export default async function TxtGalleryLayout() {
   const galleryData: ProjectTypes[] = await gettexts();
-        const txt = await gettxtfilters();
-  
+  const txt: string[] = await gettxtfilters();
+  const txtfilters: string[] = [...txt, "txt"];
 
   return (
     <div>
-      <TxtDisplay galleryData={galleryData} />
+      <GalleryLayout
+        categories={txtfilters}
+        galleryData={galleryData}
+        galleryType="1D"
+      />
     </div>
   );
 }

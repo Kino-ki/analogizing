@@ -6,7 +6,7 @@ const options = { next: { revalidate: 30 } };
 // GET ALL
 export async function gettexts(): Promise<ProjectTypes[]> {
   const res = await client.fetch(
-    groq`*[_type == "1d"] {
+    groq`*[_type == "1d"]  | order(_createdAt desc) {
       _id,
       _createdAt,
   title,
@@ -28,7 +28,7 @@ export async function gettexts(): Promise<ProjectTypes[]> {
 
 export async function gettextdetails(): Promise<ProjectBySlug[]> {
   const res = await client.fetch(
-    groq`*[_type == "1d"  ] {
+    groq`*[_type == "1d"]  | order(_createdAt desc) {
   _id,
   _createdAt,
   title,
