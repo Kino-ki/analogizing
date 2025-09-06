@@ -37,7 +37,6 @@ export default function HomeDisplay({ homeData }: HomeDisplayProps) {
       >
         <div
           className="flex justify-between px-10 font-urbanist pb-[3rem] "
-          //   data-speed="0.9"
         >
           <div className=" flex flex-col gap-8 justify-center ">
             <h1 className="text-8xl"> {h1} </h1>

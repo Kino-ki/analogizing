@@ -6,10 +6,8 @@ export async function getbio(): Promise<BioTypes[]> {
   const options = { next: { revalidate: 30 } };
 
   const res = await client.fetch(
-    groq`*[_type == "bio"] {
+    groq`*[_type == "biography"] {
   _id,
-  _createdAt,
-  title,
   "firstImage" : firstImage.asset -> url,
   firstText,
   "secondImage" : secondImage.asset -> url,
@@ -20,5 +18,6 @@ export async function getbio(): Promise<BioTypes[]> {
     {},
     options
   );
+
   return res;
 }
