@@ -80,7 +80,9 @@ export default function WorksDetailsDisplay({
             <section
               key={index}
               id={work.slug}
-              ref={(el) => (sectionsRef.current[index] = el)}
+              ref={(el) => {
+                sectionsRef.current[index] = el;
+              }}
               className="flex justify-between h-fit"
             >
               <div className="text-col flex flex-col  h-auto gap-8 items-start w-1/2">

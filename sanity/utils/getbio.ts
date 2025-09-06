@@ -7,8 +7,8 @@ export async function getbio(): Promise<BioTypes[]> {
 
   const res = await client.fetch(
     groq`*[_type == "bio"] {
-  // _id,
-  // _createdAt,
+  _id,
+  _createdAt,
   title,
   "firstImage" : firstImage.asset -> url,
   firstText,

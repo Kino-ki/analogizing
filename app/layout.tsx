@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import NavigationGal from "@/components/NavigationGal";
-import MenuDesktop from "@/components/MenuDesktop";
+import Menu from "@/components/Menu";
 
 export const metadata: Metadata = {
   title: "Analogizing",
@@ -22,7 +22,7 @@ export default function RootLayout({
               <NavigationGal />
             </div>
             <div className="fixed top-4 right-1 z-40">
-              <MenuDesktop />
+              <Menu />
             </div>
           </header>
           <div id="smooth-content">

@@ -60,7 +60,7 @@ export default function GalleryGrid({
               <div
                 className={` 
               absolute inset-0 bg-lightgrey/95 flex items-start justify-start p-4 
-              transform transition-transform duration-200 ease-initial
+              transform transition-transform duration-200 ease-in-out
               ${isHovered === data._id ? "translate-x-0" : "-translate-x-full"}
             `}
               >

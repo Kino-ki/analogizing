@@ -1,4 +1,3 @@
-import NavigationGal from "@/components/NavigationGal";
 import WorksDetailsDisplay from "@/components/WorksDetailsDisplay";
 import { gettextdetails } from "@/sanity/utils/gettext";
 import { ProjectBySlug } from "@/types/projectTypes";

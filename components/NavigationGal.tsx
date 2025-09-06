@@ -4,14 +4,13 @@ import line from "@/public/images/icons/line.svg";
 import rectangle from "@/public/images/icons/rectangle.svg";
 import cube from "@/public/images/icons/cube.svg";
 import { usePathname } from "next/navigation";
-import Link from "next/link";
 
 export default function NavigationGal() {
   const pathname = usePathname();
   return (
     <div>
       {pathname.includes("works") && (
-        <div className="border border-l-0 border-black flex w-[16.0625rem] h-[3.5rem] bg-[#E0E0E0] shadow-sm">
+        <div className="border border-l-0 border-darkgrey/60 flex w-[16.0625rem] h-[3.5rem] bg-[#E0E0E0] shadow-sm">
           <div className="w-[35%]  "></div>
           <div className="flex w-[60%] justify-around items-center">
             <a href="/gallery/3D">

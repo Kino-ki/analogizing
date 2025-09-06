@@ -2,12 +2,17 @@
 
 import cross from "@/public/images/icons/cross.svg";
 import menuburger from "@/public/images/icons/navburger.svg";
+import { MenuTypes } from "@/types/homemenuTypes";
 import Image from "next/image";
 import { useState } from "react";
 
-export default function MenuDesktop() {
+type DesktopMenuProps = {
+  bgimage: MenuTypes;
+};
+
+export default function DesktopMenu({ bgimage }: DesktopMenuProps) {
   const [isOpen, setIsOpen] = useState<boolean>(false);
-  console.log(isOpen);
+  const { menuimage } = bgimage;
 
   const openMenu = () => {
     setIsOpen(true);
@@ -19,57 +24,62 @@ export default function MenuDesktop() {
     <div className="">
       <section>
         <div onClick={openMenu}>
-          <Image src={menuburger} width={128} height={100} alt="burger icon" />
+          <Image src={menuburger} width={128} height={300} alt="burger icon" />
         </div>
       </section>
       {isOpen && (
         <section className=" w-screen h-screen fixed inset-0 z-50 flex justify-between  backdrop-blur-lg ">
-          <div className="bg-[url(/images/bgmenu.svg)] flex flex-col bg-cover w-[90%] h-[95%]  bg-no-repeat relative  ">
-            <div className=" bg-[url(/images/bgcollagemenu.svg)] bg-contain w-screen h-screen bg-no-repeat bg-bottom-right  absolute "></div>
+          <div className="bg-lightgrey flex flex-col  w-[90%] h-[95%]  relative  ">
+            <div
+              className=" w-screen h-screen absolute bg-no-repeat bg-bottom-right  bg-contain "
+              style={{ backgroundImage: `url(${menuimage})` }}
+            >
+              {" "}
+            </div>
             <div
               id="filter"
               className=" bg-lightgrey/30 bg-contain inset-0 bg-no-repeat bg-bottom-right flex font-urbanist text-7xl   absolute "
             >
               <div className="   pl-5 w-full h-full  flex flex-col ">
-                <ul className="flex flex-col justify-between gap-10 w-[60%] pt-5  ">
-                  <li className=" py-6 px-32 border-b border-darkgrey/50">
+                <ul className="flex flex-col justify-between w-[58%] pt-16 gap-10  ">
+                  <li className="border-b border-darkgrey/50  hover:border-darkgrey pb-5 transition-all ease-in-out duration-300">
                     <a
-                      className="hover:text-darkgrey transition-all hover:pl-1 ease-in-out duration-300 p-5"
+                      className="hover:text-darkgrey transition-all ease-in-out duration-300"
                       href="/home"
                     >
-                      HOME
+                      <p className="  px-32 ">HOME</p>
                     </a>{" "}
                   </li>
-                  <li className=" border-b py-6 border-darkgrey/50 px-32 mr-40">
+                  <li className="border-b border-darkgrey/50 hover:border-darkgrey transition-all ease-in-out duration-300">
                     <a
-                      className="hover:text-darkgrey transition-all hover:pl-1 ease-in-out duration-300 p-5"
+                      className="hover:text-darkgrey transition-all ease-in-out duration-300 "
                       href="/bio"
                     >
-                      BIO
+                      <p className="  px-32 mr-40">BIO</p>
                     </a>
                   </li>
-                  <li className=" border-b border-darkgrey/50 py-6 px-32 mr-60">
+                  <li className="border-b border-darkgrey/50 hover:border-darkgrey transition-all ease-in-out duration-300">
                     <a
-                      className="hover:text-darkgrey transition-all hover:pl-1 ease-in-out duration-300 p-5"
+                      className="hover:text-darkgrey transition-all ease-in-out duration-300 "
                       href="/gallery/1D"
                     >
-                      TXT
+                      <p className="   px-32 mr-60">TXT</p>
                     </a>
                   </li>
-                  <li className=" border-b py-6 border-darkgrey/50 px-32 mr-40">
+                  <li className="border-b border-darkgrey/50 hover:border-darkgrey transition-all ease-in-out duration-300">
                     <a
-                      className="hover:text-darkgrey transition-all hover:pl-1 ease-in-out duration-300 p-5"
+                      className="hover:text-darkgrey transition-all ease-in-out duration-300 "
                       href="/gallery/2D"
                     >
-                      IMG
+                      <p className="  px-32 mr-40">IMG</p>
                     </a>
                   </li>
-                  <li className=" py-6 px-32 border-b border-darkgrey/50">
+                  <li className="border-b border-darkgrey/50 hover:border-darkgrey transition-all ease-in-out duration-300">
                     <a
-                      className="hover:text-darkgrey transition-all hover:pl-1 ease-in-out duration-300 p-5"
+                      className="hover:text-darkgrey transition-all ease-in-out duration-300 "
                       href="/gallery/3D"
                     >
-                      OBJ
+                      <p className="  px-32 ">OBJ</p>
                     </a>
                   </li>
                 </ul>
