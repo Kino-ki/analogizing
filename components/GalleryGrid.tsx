@@ -39,8 +39,8 @@ export default function GalleryGrid({
   };
 
   return (
-    <div className="   w-full flex justify-center ">
-      <div className=" grid grid-cols-5 gap-[3rem] w-[95%]  ">
+    <div className=" w-full flex justify-center  ">
+      <div className=" md:grid md:grid-cols-5 md:gap-[3rem] w-[95%] flex flex-col items-center gap-10  ">
         {artworks.map((data, i) => (
           <Link key={i} href={`/works/${galleryType}/#${data.slug}`}>
             <div

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import NavigationGal from "@/components/NavigationGal";
 import Menu from "@/components/Menu";
+import DesktopFooter from "@/components/Desktop Footer";
 
 export const metadata: Metadata = {
   title: "Analogizing",
@@ -26,9 +27,11 @@ export default function RootLayout({
             </div>
           </header>
           <div id="smooth-content">
-            <main>{children}</main>
+            <main className="">{children}</main>
           </div>
-          <footer className="fixed bottom-0"></footer>
+          <footer className="">
+            <DesktopFooter />{" "}
+          </footer>
         </div>
       </body>
     </html>

@@ -20,30 +20,53 @@ export default function FiltersBar({
   };
 
   return (
-    <div className="flex justify-end w-full h-[70svh]  text-darkgrey ">
-      <div className="  flex flex-col justify-start text-base border-r w-8 border-darkgrey/50   items-end ">
-        <div className="flex gap-[2rem] pb-8 origin-right -rotate-90  ">
-          {categories.map((category, i) => (
-            <div key={i} className=" flex   ">
-              <button
-                type="button"
-                value={category}
-                onClick={() => handleFilter(category)}
-                className={[
-                  "tracking-widest leading-5 pt-2 text-nowrap font-urbanist transition-colors ease-in-out duration-150 hover:text-black",
-                  // Active if explicitly selected, OR if we're in "all" mode and this is the page's "All" label
-                  category.toLowerCase() === selected.toLowerCase() ||
-                  (selected === "all" &&
-                    category.toLowerCase() === pageCategory)
-                    ? "text-black"
-                    : "",
-                ].join(" ")}
-              >
-                {category}
-              </button>
-            </div>
-          ))}
+    <div>
+      <div className="md:flex hidden justify-end w-full h-[70svh]  text-darkgrey ">
+        <div className="  flex flex-col justify-start text-base border-r w-8 border-darkgrey/50   items-end ">
+          <div className="flex gap-[2rem] pb-8 origin-right md:-rotate-90  ">
+            {categories.map((category, i) => (
+              <div key={i} className=" flex   ">
+                <button
+                  type="button"
+                  value={category}
+                  onClick={() => handleFilter(category)}
+                  className={[
+                    "tracking-widest leading-5 pt-2 text-nowrap font-urbanist transition-colors ease-in-out duration-150 hover:text-black",
+                    // Active if explicitly selected, OR if we're in "all" mode and this is the page's "All" label
+                    category.toLowerCase() === selected.toLowerCase() ||
+                    (selected === "all" &&
+                      category.toLowerCase() === pageCategory)
+                      ? "text-black"
+                      : "",
+                  ].join(" ")}
+                >
+                  {category}
+                </button>
+              </div>
+            ))}
+          </div>
         </div>
+      </div>
+      <div className="md:hidden w-full flex justify-evenly bg-red-50 h-full">
+        {categories.map((category, i) => (
+          <div key={i} className=" flex   ">
+            <button
+              type="button"
+              value={category}
+              onClick={() => handleFilter(category)}
+              className={[
+                "tracking-widest leading-5 pt-2 text-nowrap font-urbanist transition-colors ease-in-out duration-150 hover:text-black",
+                // Active if explicitly selected, OR if we're in "all" mode and this is the page's "All" label
+                category.toLowerCase() === selected.toLowerCase() ||
+                (selected === "all" && category.toLowerCase() === pageCategory)
+                  ? "text-black"
+                  : "",
+              ].join(" ")}
+            >
+              {category}
+            </button>
+          </div>
+        ))}
       </div>
     </div>
   );

@@ -52,15 +52,18 @@ export default function GalleryLayout({
   }, [selectedCategory, galleryData]);
 
   return (
-    <div id={galleryType} className="flex py-[5rem] ">
-      <section ref={filterRef} className=" w-[3%]  ">
+    <div id={galleryType} className="flex md:flex-row flex-col  md:py-[5rem] ">
+      <section
+        ref={filterRef}
+        className=" md:w-[3%] w-full bg-red-50 h-full z-20 "
+      >
         <FiltersBar
           selected={selectedCategory}
           onSelect={setSelectedCategory}
           categories={categories}
         />
       </section>
-      <section className=" w-full gallerytrigger ">
+      <section className=" w-full py-[7rem]  ">
         <GalleryGrid artworks={filteredArtworks} galleryType={galleryType} />
       </section>
     </div>

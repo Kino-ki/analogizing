@@ -24,7 +24,7 @@ export default function DesktopMenu({ bgimage }: DesktopMenuProps) {
     <div className="">
       <section>
         <div onClick={openMenu}>
-          <Image src={menuburger} width={128} height={300} alt="burger icon" />
+          <Image src={menuburger} width={128} height={100} alt="burger icon" />
         </div>
       </section>
       {isOpen && (
@@ -44,7 +44,7 @@ export default function DesktopMenu({ bgimage }: DesktopMenuProps) {
                 <ul className="flex flex-col justify-between w-[58%] pt-16 gap-10  ">
                   <li className="border-b border-darkgrey/50  hover:border-darkgrey pb-5 transition-all ease-in-out duration-300">
                     <a
-                      className="hover:text-darkgrey transition-all ease-in-out duration-300"
+                      className="transition-all hover:line-through ease-in-out duration-300 "
                       href="/home"
                     >
                       <p className="  px-32 ">HOME</p>
@@ -52,15 +52,15 @@ export default function DesktopMenu({ bgimage }: DesktopMenuProps) {
                   </li>
                   <li className="border-b border-darkgrey/50 hover:border-darkgrey transition-all ease-in-out duration-300">
                     <a
-                      className="hover:text-darkgrey transition-all ease-in-out duration-300 "
-                      href="/bio"
+                      className="hover:line-through  transition-all ease-in-out duration-300 "
+                      href="/biography"
                     >
                       <p className="  px-32 mr-40">BIO</p>
                     </a>
                   </li>
                   <li className="border-b border-darkgrey/50 hover:border-darkgrey transition-all ease-in-out duration-300">
                     <a
-                      className="hover:text-darkgrey transition-all ease-in-out duration-300 "
+                      className="hover:line-through  transition-all ease-in-out duration-300 "
                       href="/gallery/1D"
                     >
                       <p className="   px-32 mr-60">TXT</p>
@@ -68,7 +68,7 @@ export default function DesktopMenu({ bgimage }: DesktopMenuProps) {
                   </li>
                   <li className="border-b border-darkgrey/50 hover:border-darkgrey transition-all ease-in-out duration-300">
                     <a
-                      className="hover:text-darkgrey transition-all ease-in-out duration-300 "
+                      className="hover:line-through  transition-all ease-in-out duration-300 "
                       href="/gallery/2D"
                     >
                       <p className="  px-32 mr-40">IMG</p>
@@ -76,7 +76,7 @@ export default function DesktopMenu({ bgimage }: DesktopMenuProps) {
                   </li>
                   <li className="border-b border-darkgrey/50 hover:border-darkgrey transition-all ease-in-out duration-300">
                     <a
-                      className="hover:text-darkgrey transition-all ease-in-out duration-300 "
+                      className="hover:line-through  transition-all ease-in-out duration-300 "
                       href="/gallery/3D"
                     >
                       <p className="  px-32 ">OBJ</p>
