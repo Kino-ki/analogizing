@@ -1,10 +1,11 @@
 "use client";
 import { ProjectTypes } from "@/types/projectTypes";
-import FiltersBar from "./FiltersBar";
-import GalleryGrid from "./GalleryGrid";
+
 import { useEffect, useMemo, useRef, useState } from "react";
 import gsap from "gsap";
 import ScrollTrigger from "gsap/dist/ScrollTrigger";
+import FiltersBar from "../FiltersBar";
+import GalleryGrid from "./GalleryGrid";
 
 type GalleryLayoutProps = {
   galleryData: ProjectTypes[];
@@ -53,17 +54,14 @@ export default function GalleryLayout({
 
   return (
     <div id={galleryType} className="flex md:flex-row flex-col  md:py-[5rem] ">
-      <section
-        ref={filterRef}
-        className=" md:w-[3%] w-full bg-red-50 h-full z-20 "
-      >
+      <section ref={filterRef} className=" md:w-[3%] w-full  h-full z-20 ">
         <FiltersBar
           selected={selectedCategory}
           onSelect={setSelectedCategory}
           categories={categories}
         />
       </section>
-      <section className=" w-full py-[7rem]  ">
+      <section className=" w-full ]  ">
         <GalleryGrid artworks={filteredArtworks} galleryType={galleryType} />
       </section>
     </div>

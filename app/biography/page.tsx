@@ -1,4 +1,4 @@
-import BioPage from "@/components/BioPage";
+import BioPage from "@/components/pagescomp/BioPage";
 import { getbio } from "@/sanity/utils/getbio";
 import { BioTypes } from "@/types/bioTypes";
 

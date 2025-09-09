@@ -1,4 +1,4 @@
-import GalleryLayout from "@/components/GalleryLayout";
+import GalleryLayout from "@/components/pagescomp/GalleryLayout";
 import { getimgfilters } from "@/sanity/utils/getfilters";
 import { getimages } from "@/sanity/utils/getimages";
 import { ProjectTypes } from "@/types/projectTypes";

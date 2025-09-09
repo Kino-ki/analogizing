@@ -8,7 +8,8 @@ export async function gethome(): Promise<HomeTypes[]> {
   const res = await client.fetch(
     groq`*[_type == "home"] {
     _id,
-    "homebg" : homebg.asset -> url ,
+    "desktophomebg" : desktophomebg.asset -> url ,
+    "mobilehomebg" : mobilehomebg.asset -> url ,
     h1,
     name,
     email,
@@ -23,7 +24,8 @@ export async function getmenu(): Promise<MenuTypes[]> {
   const res = await client.fetch(
     groq`*[_type == "home"] {
    _id,
-  "menuimage": menuimage.asset -> url ,
+  "desktopmenuimage": desktopmenuimage.asset -> url ,
+  "mobilemenuimage": mobilemenuimage.asset -> url ,
         }`,
     {},
     options

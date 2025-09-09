@@ -1,4 +1,4 @@
-import WorksDetailsDisplay from "@/components/WorksDetailsDisplay";
+import WorksDetailsDisplay from "@/components/pagescomp/WorksDetailsDisplay";
 import { getimagedetails } from "@/sanity/utils/getimages";
 import { ProjectBySlug } from "@/types/projectTypes";
 

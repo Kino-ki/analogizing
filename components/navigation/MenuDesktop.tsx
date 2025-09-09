@@ -2,17 +2,15 @@
 
 import cross from "@/public/images/icons/cross.svg";
 import menuburger from "@/public/images/icons/navburger.svg";
-import { MenuTypes } from "@/types/homemenuTypes";
 import Image from "next/image";
 import { useState } from "react";
 
 type DesktopMenuProps = {
-  bgimage: MenuTypes;
+  bgimage: string;
 };
 
 export default function DesktopMenu({ bgimage }: DesktopMenuProps) {
   const [isOpen, setIsOpen] = useState<boolean>(false);
-  const { menuimage } = bgimage;
 
   const openMenu = () => {
     setIsOpen(true);
@@ -32,7 +30,7 @@ export default function DesktopMenu({ bgimage }: DesktopMenuProps) {
           <div className="bg-lightgrey flex flex-col  w-[90%] h-[95%]  relative  ">
             <div
               className=" w-screen h-screen absolute bg-no-repeat bg-bottom-right  bg-contain "
-              style={{ backgroundImage: `url(${menuimage})` }}
+              style={{ backgroundImage: `url(${bgimage})` }}
             >
               {" "}
             </div>

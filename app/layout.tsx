@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import NavigationGal from "@/components/NavigationGal";
-import Menu from "@/components/Menu";
+import NavigationGal from "@/components/navigation/NavigationGal";
+import Menu from "@/components/navigation/Menu";
 import DesktopFooter from "@/components/Desktop Footer";
 
 export const metadata: Metadata = {

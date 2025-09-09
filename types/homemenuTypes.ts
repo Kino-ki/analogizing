@@ -1,6 +1,7 @@
 export type HomeTypes = {
   _id: string;
-  homebg: string;
+  desktophomebg: string;
+  mobilehomebg: string;
   h1: string;
   name: string;
   email: string;
@@ -8,5 +9,6 @@ export type HomeTypes = {
 
 export type MenuTypes = {
   _id: string;
-  menuimage: string;
+  desktopmenuimage: string;
+  mobilemenuimage: string;
 };

@@ -6,8 +6,13 @@ export const homemenuSchema = defineType({
   type: "document",
   fields: [
     defineField({
-      name: "homebg",
-      title: "Background Accueil",
+      name: "desktophomebg",
+      title: "Background Accueil (Desktop)",
+      type: "image",
+    }),
+    defineField({
+      name: "mobilehomebg",
+      title: "Background Accueil (Mobile)",
       type: "image",
     }),
     defineField({
@@ -29,8 +34,14 @@ export const homemenuSchema = defineType({
     }),
 
     defineField({
-      name: "menuimage",
-      title: "Image Menu",
+      name: "desktopmenuimage",
+      title: "Image Menu (Desktop)",
+      type: "image",
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
+      name: "mobilemenuimage",
+      title: "Image Menu (Mobile)",
       type: "image",
       validation: (rule) => rule.required(),
     }),

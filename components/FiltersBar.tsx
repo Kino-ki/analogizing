@@ -47,7 +47,7 @@ export default function FiltersBar({
           </div>
         </div>
       </div>
-      <div className="md:hidden w-full flex justify-evenly bg-red-50 h-full">
+      <div className="md:hidden w-full flex justify-evenly h-full">
         {categories.map((category, i) => (
           <div key={i} className=" flex   ">
             <button
