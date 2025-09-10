@@ -22,8 +22,6 @@ export default function GalleryGrid({
   const [isHovered, setIsHovered] = useState<string | null>(null);
   useEffect(() => {
     const smoother = ScrollSmoother.create({
-      wrapper: "#smooth-wrapper",
-      content: "#smooth-content",
       smooth: 1.5,
       effects: true,
     });
@@ -40,7 +38,7 @@ export default function GalleryGrid({
 
   return (
     <div className=" w-full flex justify-center  ">
-      <div className=" md:grid md:grid-cols-5 md:gap-[3rem] w-[95%] flex flex-col items-center gap-10  ">
+      <div className=" md:grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 md:gap-[3rem] w-[95%] flex flex-col items-center gap-10  ">
         {artworks.map((data, i) => (
           <Link key={i} href={`/works/${galleryType}/#${data.slug}`}>
             <div

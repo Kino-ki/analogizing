@@ -5,11 +5,16 @@ import menuburger from "@/public/images/icons/navburger.svg";
 import Image from "next/image";
 import { useState } from "react";
 
+type MenuItem = {
+  href: string;
+  content: string;
+};
 type DesktopMenuProps = {
   bgimage: string;
+  menuItems: MenuItem[];
 };
 
-export default function DesktopMenu({ bgimage }: DesktopMenuProps) {
+export default function DesktopMenu({ bgimage, menuItems }: DesktopMenuProps) {
   const [isOpen, setIsOpen] = useState<boolean>(false);
 
   const openMenu = () => {
@@ -39,47 +44,20 @@ export default function DesktopMenu({ bgimage }: DesktopMenuProps) {
               className=" bg-lightgrey/30 bg-contain inset-0 bg-no-repeat bg-bottom-right flex font-urbanist text-7xl   absolute "
             >
               <div className="   pl-5 w-full h-full  flex flex-col ">
-                <ul className="flex flex-col justify-between w-[58%] pt-16 gap-10  ">
-                  <li className="border-b border-darkgrey/50  hover:border-darkgrey pb-5 transition-all ease-in-out duration-300">
-                    <a
-                      className="transition-all hover:line-through ease-in-out duration-300 "
-                      href="/home"
+                <ul className="flex flex-col justify-between w-[58%] pt-16 gap-10">
+                  {menuItems.map((item, i) => (
+                    <li
+                      key={i}
+                      className="border-b border-darkgrey/50  hover:border-black/50 pb-5 transition-colors"
                     >
-                      <p className="  px-32 ">HOME</p>
-                    </a>{" "}
-                  </li>
-                  <li className="border-b border-darkgrey/50 hover:border-darkgrey transition-all ease-in-out duration-300">
-                    <a
-                      className="hover:line-through  transition-all ease-in-out duration-300 "
-                      href="/biography"
-                    >
-                      <p className="  px-32 mr-40">BIO</p>
-                    </a>
-                  </li>
-                  <li className="border-b border-darkgrey/50 hover:border-darkgrey transition-all ease-in-out duration-300">
-                    <a
-                      className="hover:line-through  transition-all ease-in-out duration-300 "
-                      href="/gallery/1D"
-                    >
-                      <p className="   px-32 mr-60">TXT</p>
-                    </a>
-                  </li>
-                  <li className="border-b border-darkgrey/50 hover:border-darkgrey transition-all ease-in-out duration-300">
-                    <a
-                      className="hover:line-through  transition-all ease-in-out duration-300 "
-                      href="/gallery/2D"
-                    >
-                      <p className="  px-32 mr-40">IMG</p>
-                    </a>
-                  </li>
-                  <li className="border-b border-darkgrey/50 hover:border-darkgrey transition-all ease-in-out duration-300">
-                    <a
-                      className="hover:line-through  transition-all ease-in-out duration-300 "
-                      href="/gallery/3D"
-                    >
-                      <p className="  px-32 ">OBJ</p>
-                    </a>
-                  </li>
+                      <a className="  " href={item.href}>
+                        {" "}
+                        <p className=" transition-colors hover:text-darkgrey  px-40 ">
+                          {item.content}{" "}
+                        </p>
+                      </a>
+                    </li>
+                  ))}
                 </ul>
                 <h3 className="font-urbanist mx-auto font-extralight text-darkgrey text-6xl px-10 ">
                   Analogizing

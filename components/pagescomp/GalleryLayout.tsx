@@ -26,15 +26,37 @@ export default function GalleryLayout({
   useEffect(() => {
     if (!filterRef.current) return;
     if (filterRef.current) {
-      const st = ScrollTrigger.create({
-        trigger: filterRef.current,
-        start: "top 8.8%",
-        end: "+=900%",
-        pin: filterRef.current,
-        // markers: true,
+      const mm = gsap.matchMedia();
+      mm.add("(min-width: 1024px)", () => {
+        const st = ScrollTrigger.create({
+          trigger: filterRef.current,
+          start: "top 8.8%",
+          end: "+=900%",
+          pin: filterRef.current,
+          // markers: true,
+        });
+        return () => {
+          st.kill();
+        };
       });
+
+      mm.add("(max-width: 1023px)", () => {
+        // Mobile/Tablet ScrollTrigger
+        const st = ScrollTrigger.create({
+          trigger: filterRef.current,
+          start: "top 5%",
+          // end: "+=300%",
+          pin: filterRef.current,
+          markers: true,
+        });
+
+        return () => {
+          st.kill();
+        };
+      });
+
       return () => {
-        st.kill();
+        mm.revert(); // kills everything when component unmounts
       };
     }
   }, []);
@@ -54,14 +76,17 @@ export default function GalleryLayout({
 
   return (
     <div id={galleryType} className="flex md:flex-row flex-col  md:py-[5rem] ">
-      <section ref={filterRef} className=" md:w-[3%] w-full  h-full z-20 ">
+      <section
+        ref={filterRef}
+        className=" lg:w-[3%] md:w-[6%] w-full h-full z-20"
+      >
         <FiltersBar
           selected={selectedCategory}
           onSelect={setSelectedCategory}
           categories={categories}
         />
       </section>
-      <section className=" w-full ]  ">
+      <section className=" w-full   ">
         <GalleryGrid artworks={filteredArtworks} galleryType={galleryType} />
       </section>
     </div>

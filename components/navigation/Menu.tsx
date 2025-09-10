@@ -7,13 +7,36 @@ export default async function Menu() {
   const bgimage: MenuTypes[] = await getmenu();
   const { desktopmenuimage, mobilemenuimage } = bgimage[0];
 
+  const menuItems = [
+    {
+      href: "/home",
+      content: "home",
+    },
+    {
+      href: "/biography",
+      content: "bio",
+    },
+    {
+      href: "/gallery/1D",
+      content: "txt",
+    },
+    {
+      href: "/gallery/2D",
+      content: "img",
+    },
+    {
+      href: "/gallery/3D",
+      content: "obj",
+    },
+  ];
+
   return (
     <div>
-      <div className="hidden md:flex ">
-        <DesktopMenu bgimage={desktopmenuimage} />
+      <div className="hidden lg:flex ">
+        <DesktopMenu menuItems={menuItems} bgimage={desktopmenuimage} />
       </div>
-      <div className="md:hidden">
-        <MobileMenu bgimage={mobilemenuimage} />
+      <div className="lg:hidden w-screen ">
+        <MobileMenu bgimage={mobilemenuimage} menuItems={menuItems} />
       </div>
     </div>
   );

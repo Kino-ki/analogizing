@@ -3,6 +3,7 @@ import "./globals.css";
 import NavigationGal from "@/components/navigation/NavigationGal";
 import Menu from "@/components/navigation/Menu";
 import DesktopFooter from "@/components/Desktop Footer";
+import FiltersBar from "@/components/FiltersBar";
 
 export const metadata: Metadata = {
   title: "Analogizing",
@@ -22,7 +23,7 @@ export default function RootLayout({
             <div className="fixed top-8 left-0 z-40">
               <NavigationGal />
             </div>
-            <div className="fixed top-4 right-1 z-40">
+            <div className="fixed lg:top-4 lg:right-1 z-40">
               <Menu />
             </div>
           </header>

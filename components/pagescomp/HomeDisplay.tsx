@@ -3,11 +3,11 @@ import { gsap } from "gsap";
 import ScrollTrigger from "gsap/dist/ScrollTrigger";
 import ScrollSmoother from "gsap/dist/ScrollSmoother";
 import { useEffect, useState } from "react";
-import Image from "next/image";
 import lineimg from "@/public/images/line.svg";
 import cubeimg from "@/public/images/cube.svg";
 import rectangleimg from "@/public/images/rectangle.svg";
 import { HomeTypes } from "@/types/homemenuTypes";
+import HomeItem from "../HomeItem";
 
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
 
@@ -25,8 +25,40 @@ export default function HomeDisplay({
   obj,
 }: HomeDisplayProps) {
   const { h1, name, email, desktophomebg, mobilehomebg } = homeData;
+
+  const items = [
+    {
+      href: "/gallery/1D",
+      hoverKey: "txt",
+      textArr: txt,
+      imageSrc: lineimg,
+      imagewidth: 3,
+      imagedivClass:
+        "  w-[40%] md:w-[30%] lg:w-1/2 h-2/3 md:h-[75%] lg:h-[39%]",
+      imageClass: "",
+      speed: "0.7",
+    },
+    {
+      href: "/gallery/2D",
+      hoverKey: "img",
+      textArr: img,
+      imageSrc: rectangleimg,
+      imagewidth: 300,
+      divClass: "  lg:border-x border-linegrey",
+      speed: "0.8",
+    },
+    {
+      href: "/gallery/3D",
+      hoverKey: "obj",
+      textArr: obj,
+      imageSrc: cubeimg,
+      imagewidth: 300,
+
+      divClass: "",
+      speed: "0.9",
+    },
+  ];
   const [ishovered, setIsHovered] = useState<string>("");
-  console.log(ishovered);
 
   useEffect(() => {
     ScrollSmoother.create({
@@ -67,107 +99,15 @@ export default function HomeDisplay({
       </section>
       <section className="h-[100vh] flex flex-col lg:flex-row overflow-hidden ">
         {/* ------------------------------------------------TXT ---------------------------------------------- */}
-        <a
-          id="txt"
-          href="/gallery/1D"
-          className="  lg:w-1/3 lg:h-full h-1/3 flex flex-col lg:justify-between items-center py-10 overflow-hidden"
-          data-speed="0.7"
-          onMouseEnter={() => handleMouse("txt")}
-          onMouseLeave={() => handleMouse("")}
-        >
-          <div
-            className={`flex gap-20 animate-marquee ${ishovered === "txt" ? "opacity-90 delay-150 transition-opacity ease-in-out" : "opacity-50"}`}
-          >
-            {txt
-              .concat(txt)
-              .concat(txt)
-              .map((t, i) => (
-                <p key={i}>{t} </p>
-              ))}
-          </div>
-          <div className="rotate-90 lg:rotate-0 ">
-            <Image src={lineimg} alt="line" width={3} />
-          </div>
-          <div
-            className={` hidden lg:flex gap-20  animate-marquee ${ishovered === "txt" ? "opacity-90 delay-150 transition-opacity ease-in-out" : "opacity-0"}`}
-          >
-            {txt
-              .concat(txt)
-              .concat(txt)
-              .map((t, i) => (
-                <p key={i}>{t} </p>
-              ))}
-          </div>
-        </a>
-        {/* ------------------------------------------------IMG ---------------------------------------------- */}
-        <a
-          href="/gallery/2D"
-          data-speed="0.8"
-          className="flex flex-col justify-between items-center border-y lg:border-x border-linegrey lg:w-1/3 lg:h-full h-1/3 py-10 overflow-hidden"
-          onMouseEnter={() => handleMouse("img")}
-          onMouseLeave={() => handleMouse("")}
-        >
-          <div
-            className={`flex gap-20  animate-marquee ${ishovered === "img" ? "opacity-90 delay-150 transition-opacity ease-in-out" : "opacity-50"}`}
-          >
-            {img
-              .concat(img)
-              .concat(img)
-              .map((t, i) => (
-                <p key={i}>{t} </p>
-              ))}
-          </div>
-          <div className="bg-red-100 w-1/2 lg:h-full  ">
-            <Image
-              src={rectangleimg}
-              alt="rectangle"
-              width={100}
-              className="object-contain "
-            />
-          </div>
-          <div
-            className={` hidden lg:flex gap-20 animate-marquee ${ishovered === "img" ? "opacity-90 delay-150 transition-opacity ease-in-out" : "opacity-0"}`}
-          >
-            {img
-              .concat(img)
-              .concat(img)
-              .map((t, i) => (
-                <p key={i}>{t} </p>
-              ))}
-          </div>
-        </a>
-        {/* ------------------------------------------------OBJ ---------------------------------------------- */}
-        <a
-          data-speed="0.9"
-          href="/gallery/3D"
-          className="  flex flex-col justify-between items-center lg:w-1/3 lg:h-full h-1/3 py-10 overflow-hidden "
-          onMouseEnter={() => handleMouse("obj")}
-          onMouseLeave={() => handleMouse("")}
-        >
-          <div
-            className={`flex gap-20 animate-marquee ${ishovered === "obj" ? "opacity-90 delay-150 transition-opacity ease-in-out" : "opacity-0"}`}
-          >
-            {obj
-              .concat(obj)
-              .concat(obj)
-              .map((t, i) => (
-                <p key={i}>{t} </p>
-              ))}
-          </div>
-          <div className="w-1/2">
-            <Image src={cubeimg} alt="cube" width={100} />
-          </div>
-          <div
-            className={` hidden lg:flex gap-20 animate-marquee ${ishovered === "obj" ? "opacity-90 delay-150 transition-opacity ease-in-out" : "opacity-0"}`}
-          >
-            {obj
-              .concat(obj)
-              .concat(obj)
-              .map((t, i) => (
-                <p key={i}>{t} </p>
-              ))}
-          </div>
-        </a>
+        {items.map((item, i) => (
+          <HomeItem
+            key={i}
+            {...item}
+            hovered={ishovered === item.hoverKey}
+            onMouseEnter={() => handleMouse(item.hoverKey)}
+            onMouseLeave={() => handleMouse("")}
+          />
+        ))}
       </section>
     </div>
   );
