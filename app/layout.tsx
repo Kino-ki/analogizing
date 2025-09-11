@@ -2,8 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import NavigationGal from "@/components/navigation/NavigationGal";
 import Menu from "@/components/navigation/Menu";
-import DesktopFooter from "@/components/Desktop Footer";
-import FiltersBar from "@/components/FiltersBar";
+import DesktopFooter from "@/components/DesktopFooter";
 
 export const metadata: Metadata = {
   title: "Analogizing",

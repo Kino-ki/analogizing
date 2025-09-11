@@ -1,7 +1,5 @@
 "use client";
 
-// import { ProjectTypes } from "@/types/projectTypes";
-
 type FiltersDisplayProps = {
   categories: string[];
   selected: string;
@@ -31,7 +29,7 @@ export default function FiltersBar({
                   value={category}
                   onClick={() => handleFilter(category)}
                   className={[
-                    "tracking-widest leading-5 pt-2 text-nowrap font-urbanist transition-colors ease-in-out duration-150 hover:text-black",
+                    "tracking-widest leading-5 pt-2 text-nowrap font-urbanist font-n transition-colors ease-in-out duration-150 hover:text-black",
                     // Active if explicitly selected, OR if we're in "all" mode and this is the page's "All" label
                     category.toLowerCase() === selected.toLowerCase() ||
                     (selected === "all" &&
@@ -47,15 +45,15 @@ export default function FiltersBar({
           </div>
         </div>
       </div>
-      <div className="md:hidden w-full flex justify-evenly h-full">
-        {categories.map((category, i) => (
+      <div className="md:hidden w-full flex justify-evenly h-full shadow-xs text-darkgrey  bg-lightgrey py-3">
+        {categories.toReversed().map((category, i) => (
           <div key={i} className=" flex   ">
             <button
               type="button"
               value={category}
               onClick={() => handleFilter(category)}
               className={[
-                "tracking-widest leading-5 pt-2 text-nowrap font-urbanist transition-colors ease-in-out duration-150 hover:text-black",
+                "tracking-widest leading-5 pt-2 text-base font-normal text-nowrap font-urbanist transition-colors ease-in-out duration-150 hover:text-black",
                 // Active if explicitly selected, OR if we're in "all" mode and this is the page's "All" label
                 category.toLowerCase() === selected.toLowerCase() ||
                 (selected === "all" && category.toLowerCase() === pageCategory)

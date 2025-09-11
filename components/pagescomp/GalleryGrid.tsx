@@ -24,6 +24,8 @@ export default function GalleryGrid({
     const smoother = ScrollSmoother.create({
       smooth: 1.5,
       effects: true,
+      smoothTouch: 0.1,
+      normalizeScroll: true,
     });
     return () => smoother.kill();
   }, []);
@@ -37,8 +39,8 @@ export default function GalleryGrid({
   };
 
   return (
-    <div className=" w-full flex justify-center  ">
-      <div className=" md:grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 md:gap-[3rem] w-[95%] flex flex-col items-center gap-10  ">
+    <div className=" w-full flex justify-center ">
+      <div className=" flex flex-col items-center gap-10  md:grid grid-cols-2 md:gap-[3rem] md:w-[85%] lg:grid-cols-3 lg:w-[90%]  xl:grid-cols-5  xl:w-[95%]    ">
         {artworks.map((data, i) => (
           <Link key={i} href={`/works/${galleryType}/#${data.slug}`}>
             <div
@@ -47,13 +49,7 @@ export default function GalleryGrid({
               className="h-fit w-fit relative overflow-hidden"
             >
               <div className="w-[18.2794rem] h-[26.25rem] ">
-                <Image
-                  src={data.thumbnailImage}
-                  // width={300}
-                  // height={988}
-                  fill
-                  alt={data.title}
-                />
+                <Image src={data.thumbnailImage} fill alt={data.title} />
               </div>
               <div
                 className={` 

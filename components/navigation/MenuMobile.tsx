@@ -28,10 +28,26 @@ export default function MobileMenu({ bgimage, menuItems }: MobileMenuProps) {
   return (
     <div>
       <section
-        className={`${!pathname.includes("/home") && "bg-lightgrey"} w-full h-12 flex flex-col justify-center `}
+        className={`${!pathname.includes("/home") && "bg-lightgrey"} w-full h-16 flex flex-col justify-center `}
       >
-        <div className="flex justify-end px-1" onClick={openMenu}>
-          <Image src={menuburger} width={100} height={100} alt="burger icon" />
+        <div
+          className={`flex ${pathname.includes("/biography") || pathname.includes("/gallery") ? "justify-between " : "justify-end"}  px-1`}
+          onClick={openMenu}
+        >
+          {(pathname.includes("/biography") ||
+            pathname.includes("/gallery")) && (
+            <div className="text-darkgrey flex lg:hidden items-center pt-4 md:text-xl">
+              <span className="w-[2.5rem] md:w-[3rem] h-[1px] bg-darkgrey"></span>
+              {pathname.includes("/biography")
+                ? "bio"
+                : pathname.includes("/gallery")
+                  ? "galerie"
+                  : ""}
+            </div>
+          )}
+          <div className="flex flex-col justify-end w-24 h-10 md:w-32  items-end relative">
+            <Image src={menuburger} fill alt="burger icon" />
+          </div>
         </div>
       </section>
       {isOpen && (

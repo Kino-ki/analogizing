@@ -10,6 +10,8 @@ export default async function TxtGalleryLayout() {
 
   return (
     <div>
+      <h1 className="text-lightgrey h-1">gallery</h1>
+
       <GalleryLayout
         categories={imgfilters}
         galleryData={galleryData}

@@ -7,7 +7,6 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import ScrollSmoother from "gsap/dist/ScrollSmoother";
 import ScrollTrigger from "gsap/dist/ScrollTrigger";
-import categoryline from "@/public/images/icons/categoryline.svg";
 type WorksDetailsDisplayProps = {
   data: ProjectBySlug[];
 };
@@ -26,6 +25,8 @@ export default function WorksDetailsDisplay({
       content: "#smooth-content",
       smooth: 1.5,
       effects: true,
+      smoothTouch: 0.1,
+      normalizeScroll: true,
     });
 
     sectionsRef.current.forEach((section) => {
@@ -42,7 +43,7 @@ export default function WorksDetailsDisplay({
           end: "bottom bottom",
           pin: img,
           pinSpacing: false,
-          // markers: true,
+          markers: true,
         });
       }
     });
@@ -74,7 +75,7 @@ export default function WorksDetailsDisplay({
 
   return (
     <div className="flex flex-col">
-      <div className=" flex flex-col gap-[20rem] px-[5.5rem] h-fit py-[8.5rem] ">
+      <div className=" flex flex-col lg:gap-[10rem] xl:gap-[20rem]  lg:pl-[2.5rem] xl:px-[5.5rem] h-fit py-[8.5rem] ">
         {data ? (
           data.map((work, index) => (
             <section
@@ -83,9 +84,9 @@ export default function WorksDetailsDisplay({
               ref={(el) => {
                 sectionsRef.current[index] = el;
               }}
-              className="flex justify-between h-fit"
+              className="flex flex-col lg:flex-row lg:justify-between  lg:h-fit"
             >
-              <div className="text-col flex flex-col  h-auto gap-8 items-start w-1/2">
+              <div className="text-col flex flex-col lg:h-auto lg:gap-5 xl:gap-8 items-start w-full xl:w-1/2">
                 {work.title && work.displayTitle ? (
                   <h2 className="font-urbanist capitalize text-[3rem]">
                     {work.title}{" "}
@@ -93,53 +94,76 @@ export default function WorksDetailsDisplay({
                 ) : (
                   <div className="h-[3rem] "></div>
                 )}
-                {work.creationDate ? (
-                  <p className="text-2xl font-urbanist px-5">
-                    {" "}
-                    {work.creationDate}{" "}
-                  </p>
-                ) : (
-                  <p className="h-[2rem] "></p>
-                )}
+                <div className="flex lg:flex-col">
+                  {work.categories && (
+                    <div className="flex xl:hidden justify-end lg:pb-5 categoriy-stick">
+                      <p className="text-xl text-darkgrey my-auto text-end flex  items-center  ">
+                        <span className="bg-darkgrey lg:hidden h-[1px] lg:w-[3rem] ">
+                          {" "}
+                        </span>
+                        {work.categories}
+                        {"  "}
+                      </p>
+                    </div>
+                  )}
+                  {work.creationDate ? (
+                    <p className="text-2xl font-urbanist xl:px-5">
+                      {" "}
+                      {work.creationDate}{" "}
+                    </p>
+                  ) : (
+                    <p className="h-[2rem] "></p>
+                  )}
+                </div>
+                <div className="lg:hidden flex">
+                  {work.projectImage && (
+                    <div className="relative h-[90svh] w-[90svw] lg:h-[90svh] lg:w-[35rem] xl:h-[53rem] xl:w-[37rem] flex justify-end  ">
+                      <Image
+                        src={work.projectImage}
+                        alt={work.title}
+                        fill
+                        className="object-contain   "
+                      />
+                    </div>
+                  )}
+                </div>
+
                 {work.longDescription ? (
-                  <div className="text-2xl">
+                  <div className="lg:text-lg xl:text-2xl">
                     <PortableText value={work.longDescription} />
                   </div>
                 ) : (
                   <div className="h-auto"></div>
                 )}
                 {work.credits ? (
-                  <div className="text-2xl text-darkgrey">
+                  <div className="lg:text-xl xl:text-2xl text-darkgrey">
+                    <p className="underline underline-offset-2">Credits: </p>
                     <PortableText value={work.credits} />
                   </div>
                 ) : (
                   <div className="h-auto"></div>
                 )}
               </div>
-              <div className="flex  sticky-image">
+              <div className="lg:flex hidden sticky-image justify-end  w-1/2 ">
                 {work.categories && (
-                  <div className="flex gap-1 h-20 categoriy-stick">
-                    <p className="text-xl text-darkgrey my-auto text-nowrap ">
+                  <div className="xl:flex hidden justify-end h-20 categoriy-stick">
+                    <p className="text-xl text-darkgrey my-auto text-end flex items-center  ">
                       {" "}
-                      {work.categories}{" "}
+                      {work.categories}
+                      {"  "}
+                      <span className="bg-darkgrey h-[1px] lg:w-[3rem] ">
+                        {" "}
+                      </span>
                     </p>
-                    <div className="my-auto">
-                      <Image
-                        src={categoryline}
-                        width={100}
-                        height={10}
-                        alt="categoryline"
-                      />
-                    </div>
                   </div>
                 )}
                 {work.projectImage && (
-                  <div className="relative h-[53rem] w-[40rem] flex  ">
+                  <div className="relative h-[90svh] w-[90svw] lg:h-[90svh] lg:w-[35rem] xl:h-[53rem] xl:w-[37rem] flex justify-end  ">
                     <Image
                       src={work.projectImage}
                       alt={work.title}
                       fill
-                      className="object-contain  "
+                      className="object-contain   "
                     />
                   </div>
                 )}

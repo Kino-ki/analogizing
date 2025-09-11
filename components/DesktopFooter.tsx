@@ -9,10 +9,10 @@ export default function DesktopFooter() {
   const isHome = pathname.includes("/home");
   return (
     <div
-      className={` ${!isHome ? "fixed bottom-0" : "hidden"}  w-full  border-t bg-lightgrey border-darkgrey/80 flex justify-end px-10`}
+      className={` ${!isHome ? "fixed bottom-0" : "hidden"}  w-full  border-t bg-lightgrey border-darkgrey/80 flex justify-end px-5 md:px-10`}
     >
-      <div className="flex gap-5 py-2">
-        <p className="text-base flex flex-col justify-center">
+      <div className="flex gap-3 md:gap-5 py-2">
+        <p className="text-sm  lg:text-base flex flex-col justify-center">
           analogizing@gmail.com
         </p>
         <Image src={insta} alt="instagram logo" width={30} height={30} />

@@ -44,17 +44,16 @@ export default function GalleryLayout({
         // Mobile/Tablet ScrollTrigger
         const st = ScrollTrigger.create({
           trigger: filterRef.current,
-          start: "top 5%",
-          // end: "+=300%",
+          start: "top 7.5%",
+          end: "+=300%",
           pin: filterRef.current,
-          markers: true,
+          // markers: true,
         });
 
         return () => {
           st.kill();
         };
       });
-
       return () => {
         mm.revert(); // kills everything when component unmounts
       };
@@ -86,7 +85,7 @@ export default function GalleryLayout({
           categories={categories}
         />
       </section>
-      <section className=" w-full   ">
+      <section className=" w-full pb-20 md:pb-10 pt-16 md:pt-0">
         <GalleryGrid artworks={filteredArtworks} galleryType={galleryType} />
       </section>
     </div>
