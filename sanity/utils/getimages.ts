@@ -25,11 +25,33 @@ export async function getimages(): Promise<ProjectTypes[]> {
   return res;
 }
 
-// GET BY SLUG
+// GET details
 
 export async function getimagedetails(): Promise<ProjectBySlug[]> {
   const res = await client.fetch(
     groq`*[_type == "2d"]  | order(_createdAt desc) {
+  _id,
+  _createdAt,
+  title,
+  "slug"  : slug.current,
+  displayTitle,
+  creationDate,
+  categories,
+  "projectImage" : projectImage.asset -> url,
+  longDescription,
+  credits,
+        }`,
+    {},
+    options
+  );
+
+  return res;
+}
+// GET BY SLUG
+
+export async function getimagebyslug(slug: string): Promise<ProjectBySlug[]> {
+  const res = await client.fetch(
+    groq`*[_type == "2d" && slug.current == $slug][0] {
   _id,
   _createdAt,
   title,

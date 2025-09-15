@@ -24,14 +24,14 @@ export default function DesktopMenu({ bgimage, menuItems }: DesktopMenuProps) {
     setIsOpen(false);
   };
   return (
-    <div className="">
+    <div className="relative">
       <section>
         <div onClick={openMenu}>
           <Image src={menuburger} width={128} height={100} alt="burger icon" />
         </div>
       </section>
       {isOpen && (
-        <section className=" w-screen h-screen fixed inset-0 z-50 flex justify-between  backdrop-blur-lg ">
+        <section className=" w-screen h-screen fixed inset-0 z-50 flex justify-between backdrop-blur-lg ">
           <div className="bg-lightgrey flex flex-col  w-[90%] h-[95%]  relative  ">
             <div
               className=" w-screen h-screen absolute bg-no-repeat bg-bottom-right  bg-contain "

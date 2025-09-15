@@ -33,7 +33,6 @@ export default function HomeItem({
   onMouseLeave,
 }: HomeItemProps) {
   const [isDesktop, setIsDesktop] = useState(false);
-  console.log(isDesktop);
 
   useEffect(() => {
     const checkDesktop = () => setIsDesktop(window.innerWidth >= 1024);

@@ -24,7 +24,7 @@ export async function gettexts(): Promise<ProjectTypes[]> {
   return res;
 }
 
-// GET BY SLUG
+// GET Project details
 
 export async function gettextdetails(): Promise<ProjectBySlug[]> {
   const res = await client.fetch(
@@ -41,6 +41,28 @@ export async function gettextdetails(): Promise<ProjectBySlug[]> {
   credits,
         }`,
     {},
+    options
+  );
+
+  return res;
+}
+// GET BY SLUG
+
+export async function gettextbyslug(slug: string): Promise<ProjectBySlug[]> {
+  const res = await client.fetch(
+    groq`*[_type == "1d" && slug.current == $slug][0]  {
+  _id,
+  _createdAt,
+  title,
+  "slug"  : slug.current,
+  displayTitle,
+  creationDate,
+  categories,
+  "projectImage" : projectImage.asset -> url,
+  longDescription,
+  credits,
+        }`,
+    { slug },
     options
   );
 

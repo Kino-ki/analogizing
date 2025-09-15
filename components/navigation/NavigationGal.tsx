@@ -10,7 +10,7 @@ export default function NavigationGal() {
   return (
     <div>
       {pathname.includes("works") && (
-        <div className="border border-l-0 border-darkgrey/60 flex w-[16.0625rem] h-[3.5rem] bg-[#E0E0E0] shadow-sm">
+        <div className="border border-l-0 border-darkgrey/60 flex w-[16.0625rem] h-[3.5rem] bg-lightgrey lg:bg-[#E0E0E0] lg:shadow-sm">
           <div className="w-[35%]  "></div>
           <div className="flex w-[60%] justify-around items-center">
             <a href="/gallery/3D">

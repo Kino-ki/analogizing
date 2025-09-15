@@ -77,7 +77,7 @@ export default function GalleryLayout({
     <div id={galleryType} className="flex md:flex-row flex-col  md:py-[5rem] ">
       <section
         ref={filterRef}
-        className=" lg:w-[3%] md:w-[6%] w-full h-full z-20"
+        className=" lg:w-[3%] xl:w-[3%] md:w-[6%] w-full h-full z-20"
       >
         <FiltersBar
           selected={selectedCategory}

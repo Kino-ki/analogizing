@@ -2,7 +2,7 @@
 import { gsap } from "gsap";
 import ScrollTrigger from "gsap/dist/ScrollTrigger";
 import ScrollSmoother from "gsap/dist/ScrollSmoother";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ProjectTypes } from "@/types/projectTypes";
 import { PortableText } from "next-sanity";
 import Image from "next/image";
@@ -20,6 +20,7 @@ export default function GalleryGrid({
   galleryType,
 }: TxtDisplayProps) {
   const [isHovered, setIsHovered] = useState<string | null>(null);
+  const boxRefs = useRef<Record<string, HTMLDivElement | null>>({});
   useEffect(() => {
     const smoother = ScrollSmoother.create({
       smooth: 1.5,
@@ -29,6 +30,30 @@ export default function GalleryGrid({
     });
     return () => smoother.kill();
   }, []);
+  useEffect(() => {
+    if (!isHovered) return;
+
+    // animate hovered card in
+    const box = boxRefs.current[isHovered];
+    if (box) {
+      gsap.to(box, {
+        x: 0,
+        duration: 0.3,
+        ease: "power2.out",
+      });
+    }
+
+    // animate all others out
+    Object.entries(boxRefs.current).forEach(([id, el]) => {
+      if (id !== isHovered && el) {
+        gsap.to(el, {
+          x: "-100%",
+          duration: 0.3,
+          ease: "power2.in",
+        });
+      }
+    });
+  }, [isHovered]);
 
   const handleMouseEnter = (id: string) => {
     setIsHovered(id);
@@ -52,10 +77,9 @@ export default function GalleryGrid({
                 <Image src={data.thumbnailImage} fill alt={data.title} />
               </div>
               <div
+                ref={(el) => (boxRefs.current[data._id] = el)}
                 className={` 
-              absolute inset-0 bg-lightgrey/95 flex items-start justify-start p-4 
-              transform transition-transform duration-200 ease-in-out
-              ${isHovered === data._id ? "translate-x-0" : "-translate-x-full"}
+              absolute inset-0 bg-lightgrey/95 flex items-start justify-start p-4 -translate-x-full
             `}
               >
                 <div className="flex flex-col justify-start gap-8 ">
@@ -66,7 +90,7 @@ export default function GalleryGrid({
                   ) : (
                     <div></div>
                   )}
-                  <div className="text-xl capitalize">
+                  <div className="text-lg capitalize">
                     <PortableText value={data.shortDescription} />
                   </div>
                 </div>

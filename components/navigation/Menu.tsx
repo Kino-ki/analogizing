@@ -32,7 +32,7 @@ export default async function Menu() {
 
   return (
     <div>
-      <div className="hidden lg:flex ">
+      <div className="hidden lg:flex">
         <DesktopMenu menuItems={menuItems} bgimage={desktopmenuimage} />
       </div>
       <div className="lg:hidden w-screen ">

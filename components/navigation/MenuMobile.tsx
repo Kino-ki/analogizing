@@ -26,9 +26,9 @@ export default function MobileMenu({ bgimage, menuItems }: MobileMenuProps) {
     setIsOpen(false);
   };
   return (
-    <div>
+    <div className="relative">
       <section
-        className={`${!pathname.includes("/home") && "bg-lightgrey"} w-full h-16 flex flex-col justify-center `}
+        className={`${!pathname.includes("/home") && "bg-lightgrey"} w-full h-16 flex flex-col justify-center  `}
       >
         <div
           className={`flex ${pathname.includes("/biography") || pathname.includes("/gallery") ? "justify-between " : "justify-end"}  px-1`}
@@ -52,7 +52,7 @@ export default function MobileMenu({ bgimage, menuItems }: MobileMenuProps) {
       </section>
       {isOpen && (
         <section
-          className=" w-screen h-screen fixed inset-0 bg-cover "
+          className=" w-screen h-screen z-30 fixed inset-0 bg-cover "
           style={{ backgroundImage: `url(${bgimage})` }}
         >
           <div className="bg-lightgrey/30 md:bg-lightgrey/20 w-full h-full flex flex-col gap-10 md:gap-16">

@@ -43,7 +43,7 @@ export default function WorksDetailsDisplay({
           end: "bottom bottom",
           pin: img,
           pinSpacing: false,
-          markers: true,
+          // markers: true,
         });
       }
     });
@@ -75,7 +75,7 @@ export default function WorksDetailsDisplay({
 
   return (
     <div className="flex flex-col">
-      <div className=" flex flex-col lg:gap-[10rem] xl:gap-[20rem]  lg:pl-[2.5rem] xl:px-[5.5rem] h-fit py-[8.5rem] ">
+      <div className=" flex flex-col gap-20  h-fit py-[6rem] lg:py-[8.5rem] md:px-10  lg:gap-[10rem]  lg:pl-[2.5rem]  xl:gap-[20rem] xl:px-[5.5rem]  ">
         {data ? (
           data.map((work, index) => (
             <section
@@ -84,9 +84,9 @@ export default function WorksDetailsDisplay({
               ref={(el) => {
                 sectionsRef.current[index] = el;
               }}
-              className="flex flex-col lg:flex-row lg:justify-between  lg:h-fit"
+              className="flex flex-col  py-5 lg:flex-row lg:justify-between  lg:h-fit"
             >
-              <div className="text-col flex flex-col lg:h-auto lg:gap-5 xl:gap-8 items-start w-full xl:w-1/2">
+              <div className="text-col flex flex-col md:h-auto lg:gap-5 xl:gap-8 items-start w-full xl:w-1/2">
                 {work.title && work.displayTitle ? (
                   <h2 className="font-urbanist capitalize text-[3rem]">
                     {work.title}{" "}
@@ -94,7 +94,7 @@ export default function WorksDetailsDisplay({
                 ) : (
                   <div className="h-[3rem] "></div>
                 )}
-                <div className="flex lg:flex-col">
+                <div className="flex md:flex-row justify-between w-full lg:px-0 px-3 lg:flex-col">
                   {work.categories && (
                     <div className="flex xl:hidden justify-end lg:pb-5 categoriy-stick">
                       <p className="text-xl text-darkgrey my-auto text-end flex  items-center  ">
@@ -107,7 +107,7 @@ export default function WorksDetailsDisplay({
                     </div>
                   )}
                   {work.creationDate ? (
-                    <p className="text-2xl font-urbanist xl:px-5">
+                    <p className="text-2xl font-urbanist lg:text-start md:text-end   xl:px-5">
                       {" "}
                       {work.creationDate}{" "}
                     </p>
@@ -115,7 +115,7 @@ export default function WorksDetailsDisplay({
                     <p className="h-[2rem] "></p>
                   )}
                 </div>
-                <div className="lg:hidden flex">
+                <div className="lg:hidden flex py-10">
                   {work.projectImage && (
                     <div className="relative h-[90svh] w-[90svw] lg:h-[90svh] lg:w-[35rem] xl:h-[53rem] xl:w-[37rem] flex justify-end  ">
                       <Image
@@ -136,7 +136,7 @@ export default function WorksDetailsDisplay({
                   <div className="h-auto"></div>
                 )}
                 {work.credits ? (
-                  <div className="lg:text-xl xl:text-2xl text-darkgrey">
+                  <div className="pt-5 lg:text-xl lg:pt-0 xl:text-2xl text-darkgrey">
                     <p className="underline underline-offset-2">Credits: </p>
                     <PortableText value={work.credits} />
                   </div>
@@ -158,7 +158,7 @@ export default function WorksDetailsDisplay({
                   </div>
                 )}
                 {work.projectImage && (
-                  <div className="relative h-[90svh] w-[90svw] lg:h-[90svh] lg:w-[35rem] xl:h-[53rem] xl:w-[37rem] flex justify-end  ">
+                  <div className="relative h-[90svh] w-[90svw] lg:h-[90svh] lg:w-[35rem] xl:h-[90svh] xl:w-[37rem] flex justify-end  ">
                     <Image
                       src={work.projectImage}
                       alt={work.title}
