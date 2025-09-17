@@ -19,7 +19,7 @@ export default function RootLayout({
       <body className="font-campton md:text-2xl relative ">
         <div id="smooth-wrapper relative">
           <header className="">
-            <div className="fixed top-2 lg:top-8 left-0 z-20">
+            <div className="fixed top-2 lg:top-8 left-0 z-10">
               <NavigationGal />
             </div>
             <div className="fixed lg:top-4 lg:right-1 z-10">

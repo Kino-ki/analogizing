@@ -1,19 +1,15 @@
 "use client";
 
-import Image, { StaticImageData } from "next/image";
 import MarqueeRow from "./MarqueeRow";
-import { useEffect, useState } from "react";
 
 type HomeItemProps = {
   href: string;
   hoverKey: string;
   textArr: string[];
-  imageSrc: StaticImageData;
-  //   imagewidth: number;
+  FigureComponent?: React.ComponentType<{ hovered: boolean }>;
   divClass?: string;
   imageClass?: string;
   imagedivClass?: string;
-  //   speed: string;
   hovered: boolean;
   onMouseEnter: () => void;
   onMouseLeave: () => void;
@@ -21,25 +17,14 @@ type HomeItemProps = {
 
 export default function HomeItem({
   href,
-  hoverKey,
   textArr,
-  imageSrc,
-  //   imagewidth,
   divClass,
   imagedivClass,
-  //   speed,
+  FigureComponent,
   hovered,
   onMouseEnter,
   onMouseLeave,
 }: HomeItemProps) {
-  const [isDesktop, setIsDesktop] = useState(false);
-
-  useEffect(() => {
-    const checkDesktop = () => setIsDesktop(window.innerWidth >= 1024);
-    checkDesktop();
-    window.addEventListener("resize", checkDesktop);
-    return () => window.removeEventListener("resize", checkDesktop);
-  }, []);
   return (
     <a
       href={href}
@@ -49,15 +34,9 @@ export default function HomeItem({
     >
       <MarqueeRow textArr={textArr} hovered={hovered} />
       <div
-        // {...(isDesktop ? { "data-speed": speed } : {})}
-        className={`relative  bg-red-300  ${imagedivClass ? imagedivClass : "w-[40%]  md:w-1/3 lg:w-1/2 h-4/5"}`}
+        className={`relative flex  flex-col justify-center items-center ${imagedivClass ? imagedivClass : "w-[40%]  md:w-1/3 lg:w-1/2 h-4/5"}`}
       >
-        <Image
-          src={imageSrc}
-          alt={hoverKey}
-          fill
-          className="object-contain object-bottom-left  lg:object-center"
-        />
+        {FigureComponent && <FigureComponent hovered={hovered} />}
       </div>
       <div className="hidden lg:flex">
         <MarqueeRow textArr={textArr} hovered={hovered} />

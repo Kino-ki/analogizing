@@ -8,6 +8,9 @@ import cubeimg from "@/public/images/cube.svg";
 import rectangleimg from "@/public/images/rectangle.svg";
 import { HomeTypes } from "@/types/homemenuTypes";
 import HomeItem from "../HomeItem";
+import HomeLine from "../HomeLine";
+import HomeRect from "../HomeRect";
+import HomeCube from "../HomeCube";
 
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
 
@@ -33,8 +36,9 @@ export default function HomeDisplay({
       textArr: txt,
       imageSrc: lineimg,
       imagewidth: 3,
+      FigureComponent: HomeLine,
       imagedivClass:
-        "  w-[40%] md:w-[30%] lg:w-1/2 h-2/3 md:h-[75%] lg:h-[39%]",
+        "  w-[40%] md:w-[30%] lg:w-[70%] h-2/3 md:h-[75%] lg:h-[39%]",
       imageClass: "",
       speed: "0.7",
     },
@@ -44,16 +48,16 @@ export default function HomeDisplay({
       textArr: img,
       imageSrc: rectangleimg,
       imagewidth: 300,
-      divClass: "  lg:border-x border-linegrey",
+      FigureComponent: HomeRect,
+      divClass: "  lg:border-x border-linegrey/30",
       speed: "0.8",
     },
     {
       href: "/gallery/3D",
       hoverKey: "obj",
       textArr: obj,
-      imageSrc: cubeimg,
-      imagewidth: 300,
-
+      FigureComponent: HomeCube,
+      imagedivClass: "lg:w-full ",
       divClass: "",
       speed: "0.9",
     },
