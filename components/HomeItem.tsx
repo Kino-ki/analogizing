@@ -34,7 +34,7 @@ export default function HomeItem({
     >
       <MarqueeRow textArr={textArr} hovered={hovered} />
       <div
-        className={`relative flex  flex-col justify-center items-center ${imagedivClass ? imagedivClass : "w-[40%]  md:w-1/3 lg:w-1/2 h-4/5"}`}
+        className={`relative flex  flex-col justify-center  items-center ${imagedivClass ? imagedivClass : ""}`}
       >
         {FigureComponent && <FigureComponent hovered={hovered} />}
       </div>

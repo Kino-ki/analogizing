@@ -72,7 +72,7 @@ export default function HomeLine({ hovered }: HomeFigureProps) {
   }, [hovered]);
 
   return (
-    <svg width="400" height="400" className="">
+    <svg viewBox="0 0 400 400" className="lg:w-[90%] xl:w-full">
       <line
         ref={lineRef}
         x1="0"

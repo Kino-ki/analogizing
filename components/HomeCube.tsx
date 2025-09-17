@@ -131,10 +131,10 @@ export default function HomeCube({ hovered }: HomeFigureProps) {
   return (
     <svg
       ref={cubeRef}
-      viewBox="0 0 300 230"
-      width="600"
-      height="560"
-      className=" items-center mx-auto"
+      viewBox="0 0 250 250"
+      // width="600"
+      // height="560"
+      className=" items-center mx-auto "
       xmlns="http://www.w3.org/2000/svg"
       xmlnsXlink="http://www.w3.org/1999/xlink"
     >

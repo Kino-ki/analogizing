@@ -72,7 +72,7 @@ export default function HomeRect({ hovered }: HomeFigureProps) {
     }
   }, [hovered]);
   return (
-    <svg width="600" height="600" fill="none" className="">
+    <svg viewBox="0 0 600 600" fill="none" className="w-full h-auto mx-auto ">
       <rect
         ref={lineRef}
         x="150"

@@ -74,27 +74,46 @@ export default function GalleryGrid({
               className="h-fit w-fit relative overflow-hidden"
             >
               <div className="w-[18.2794rem] h-[26.25rem] ">
-                <Image src={data.thumbnailImage} fill alt={data.title} />
+                {data.thumbnailImage ? (
+                  <Image src={data.thumbnailImage} fill alt={data.title} />
+                ) : (
+                  <div className="flex flex-col justify-start gap-8 border border-linegrey/30 h-full p-3">
+                    {data.title && data.displayTitle ? (
+                      <h2 className="capitalize font-urbanist text-4xl">
+                        {data.title}
+                      </h2>
+                    ) : (
+                      <div></div>
+                    )}
+                    <div className="text-lg capitalize">
+                      <PortableText value={data.shortDescription} />
+                    </div>
+                  </div>
+                )}
               </div>
-              <div
-                ref={(el) => (boxRefs.current[data._id] = el)}
-                className={` 
+              {data.thumbnailImage && (
+                <div
+                  ref={(el) => (boxRefs.current[data._id] = el)}
+                  className={` 
               absolute inset-0 bg-lightgrey/95 flex items-start justify-start p-4 -translate-x-full
             `}
-              >
-                <div className="flex flex-col justify-start gap-8 ">
-                  {data.title && data.displayTitle ? (
-                    <h2 className="capitalize font-urbanist text-4xl">
-                      {data.title}
-                    </h2>
-                  ) : (
-                    <div></div>
-                  )}
-                  <div className="text-lg capitalize">
-                    <PortableText value={data.shortDescription} />
+                >
+                  <div className="flex flex-col justify-start gap-8 ">
+                    {data.title && data.displayTitle ? (
+                      <h2 className="capitalize font-urbanist text-4xl">
+                        {data.title}
+                      </h2>
+                    ) : (
+                      <div></div>
+                    )}
+                    {data.shortDescription && (
+                      <div className="text-lg capitalize">
+                        <PortableText value={data.shortDescription} />
+                      </div>
+                    )}
                   </div>
                 </div>
-              </div>
+              )}
             </div>
           </Link>
         ))}

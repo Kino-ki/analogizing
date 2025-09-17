@@ -38,28 +38,23 @@ export default function HomeDisplay({
       imagewidth: 3,
       FigureComponent: HomeLine,
       imagedivClass:
-        "  w-[40%] md:w-[30%] lg:w-[70%] h-2/3 md:h-[75%] lg:h-[39%]",
-      imageClass: "",
-      speed: "0.7",
+        "  w-[40%] md:w-[30%] lg:w-[70%] h-2/3 md:h-[75%] lg:h-[39%] ",
     },
     {
       href: "/gallery/2D",
       hoverKey: "img",
       textArr: img,
-      imageSrc: rectangleimg,
-      imagewidth: 300,
       FigureComponent: HomeRect,
-      divClass: "  lg:border-x border-linegrey/30",
-      speed: "0.8",
+      imagedivClass: "md:w-1/2 lg:w-[90%] xl:w-full",
+      divClass: "  lg:border-x border-linegrey/30 ",
     },
     {
       href: "/gallery/3D",
       hoverKey: "obj",
       textArr: obj,
       FigureComponent: HomeCube,
-      imagedivClass: "lg:w-full ",
+      imagedivClass: "lg:w-full xl:w-full  ",
       divClass: "",
-      speed: "0.9",
     },
   ];
   const [ishovered, setIsHovered] = useState<string>("");

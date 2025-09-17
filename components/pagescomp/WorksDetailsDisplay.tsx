@@ -157,15 +157,17 @@ export default function WorksDetailsDisplay({
                     </p>
                   </div>
                 )}
-                {work.projectImage && (
-                  <div className="relative h-[90svh] w-[90svw] lg:h-[90svh] lg:w-[35rem] xl:h-[90svh] xl:w-[37rem] flex justify-end  ">
+                {work.projectImage ? (
+                  <div className="relative h-[90svh] w-[90svw] lg:h-[90svh] lg:w-[35rem] xl:h-[90svh] xl:w-[37rem] flex  ">
                     <Image
                       src={work.projectImage}
                       alt={work.title}
                       fill
-                      className="object-contain   "
+                      className="object-contain  object-top-left "
                     />
                   </div>
+                ) : (
+                  <div className="relative h-[90svh] w-[90svw] lg:h-[90svh] lg:w-[35rem] xl:h-[90svh] xl:w-[37rem] flex  "></div>
                 )}
               </div>
             </section>
