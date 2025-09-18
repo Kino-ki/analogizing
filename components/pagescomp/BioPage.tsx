@@ -1,6 +1,6 @@
 "use client";
 import { BioTypes } from "@/types/bioTypes";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { PortableText } from "next-sanity";
 import Image from "next/image";
 import gsap from "gsap";
@@ -22,26 +22,54 @@ export default function BioPage({ bioData }: BioPageProps) {
     optionalText,
     email,
   } = bioData;
+
+  const imgRef = useRef<HTMLDivElement[]>([]);
+
   useEffect(() => {
     const smoother = ScrollSmoother.create({
       wrapper: "#smooth-wrapper",
       content: "#smooth-content",
       smooth: 1.5,
       effects: true,
+      normalizeScroll: true,
     });
+
+    const mm = gsap.matchMedia();
+    mm.add("(min-width: 1024px)", () => {
+      imgRef.current.forEach((el) => {
+        ScrollTrigger.create({
+          trigger: el,
+          start: "top 8%",
+          endTrigger: "#stop-parallax",
+          end: "-5% 80%",
+          pin: true,
+          scrub: 2,
+          // markers: true,
+        });
+      });
+    });
+
     return () => {
       smoother.kill();
+      mm.kill();
     };
   }, []);
 
   return (
-    <div className=" lg:text-lg xl:text-2xl pb-10 lg:pb-12 xl:pb-20 ">
+    <div className=" lg:text-lg xl:text-xl pb-10 lg:pb-12 xl:pb-20 ">
       <h1 className="text-lightgrey">Biography</h1>
       {bioData ? (
         <div className="py-[5rem] lg:py-[3rem]  lg:overflow-hidden">
-          <section className="lg:h-[75svh] flex flex-col gap-10 md:gap-20 lg:flex-row  lg:w-[110svw] lg:justify-between">
+          <section className=" flex flex-col gap-10 md:gap-20 lg:flex-row  lg:w-[110svw] lg:justify-between">
             {firstImage && (
-              <div className=" lg:w-[6%] flex ">
+              <div
+                ref={(el) => {
+                  if (el && !imgRef?.current.includes(el)) {
+                    imgRef?.current.push(el);
+                  }
+                }}
+                className=" lg:w-[6%] flex lg:h-[75svh] parallax"
+              >
                 <Image
                   src={firstImage}
                   alt="biography image 1"
@@ -57,7 +85,14 @@ export default function BioPage({ bioData }: BioPageProps) {
               </div>
             )}
 
-            <div className=" w-[54%] hidden lg:flex ">
+            <div
+              ref={(el) => {
+                if (el && !imgRef?.current.includes(el)) {
+                  imgRef?.current.push(el);
+                }
+              }}
+              className="  w-[54%] hidden lg:flex lg:h-[75svh] parallax"
+            >
               {firstImage && (
                 <Image
                   src={firstImage}
@@ -91,7 +126,10 @@ export default function BioPage({ bioData }: BioPageProps) {
             )}
           </section>
           <section className=" flex flex-col gap-10 pt-[2rem] lg:flex-row lg:justify-around lg:px-[3.19rem]  lg:pt-[1rem] xl:pt-[2rem] h-fit ">
-            <div className="lg:w-[50%] pt-8 h-fit   flex justify-center">
+            <div
+              id="stop-parallax"
+              className="lg:w-[50%] pt-8 h-fit   flex justify-center"
+            >
               {secondImage && (
                 <div className=" w-[80%] md:w-[80%] lg:w-[80%] md:h-[90svh] flex justify-center">
                   <Image

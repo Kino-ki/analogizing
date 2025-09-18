@@ -107,7 +107,7 @@ export default function WorksDetailsDisplay({
                     </div>
                   )}
                   {work.creationDate ? (
-                    <p className="text-2xl font-urbanist lg:text-start md:text-end   xl:px-5">
+                    <p className="text-2xl font-urbanist lg:text-start md:text-end   xl:px-3">
                       {" "}
                       {work.creationDate}{" "}
                     </p>
@@ -129,7 +129,7 @@ export default function WorksDetailsDisplay({
                 </div>
 
                 {work.longDescription ? (
-                  <div className="lg:text-lg xl:text-2xl">
+                  <div className="lg:text-lg xl:text-xl">
                     <PortableText value={work.longDescription} />
                   </div>
                 ) : (
@@ -167,7 +167,11 @@ export default function WorksDetailsDisplay({
                     />
                   </div>
                 ) : (
-                  <div className="relative h-[90svh] w-[90svw] lg:h-[90svh] lg:w-[35rem] xl:h-[90svh] xl:w-[37rem] flex  "></div>
+                  <div className=" h-[90svh] w-[90svw] lg:h-[90svh] lg:w-[35rem] xl:h-[90svh] xl:w-[37rem] flex flex-col justify-end  bg-darkgrey/10 ">
+                    <p className="font-urbanist text-9xl opacity-20 flex py-3 px-1">
+                      Image non disponible
+                    </p>
+                  </div>
                 )}
               </div>
             </section>

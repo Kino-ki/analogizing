@@ -31,9 +31,9 @@ export default function HomeCube({ hovered }: HomeFigureProps) {
         });
         tl.fromTo(
           upperrightRef.current,
-          { attr: { x: 250 } },
+          { attr: { x: 200 } },
           {
-            attr: { x: 163 },
+            attr: { x: 143 },
             duration: 2.5,
             ease: "power2.out",
           }
@@ -72,7 +72,7 @@ export default function HomeCube({ hovered }: HomeFigureProps) {
           middlerightRef.current,
           { attr: { x: 230 } },
           {
-            attr: { x: 142 },
+            attr: { x: 122 },
             duration: 1.5,
             ease: "power2.out",
           },
@@ -91,7 +91,7 @@ export default function HomeCube({ hovered }: HomeFigureProps) {
         .to(
           upperrightRef.current,
           {
-            attr: { x: 250 },
+            attr: { x: 200 },
             duration: 2.5,
             ease: "power2.out",
           },
@@ -132,9 +132,7 @@ export default function HomeCube({ hovered }: HomeFigureProps) {
     <svg
       ref={cubeRef}
       viewBox="0 0 250 250"
-      // width="600"
-      // height="560"
-      className=" items-center mx-auto "
+      className=" items-center mx-auto h-full overflow-visible"
       xmlns="http://www.w3.org/2000/svg"
       xmlnsXlink="http://www.w3.org/1999/xlink"
     >
@@ -166,44 +164,44 @@ export default function HomeCube({ hovered }: HomeFigureProps) {
         </g>
       </defs>
       {/* -------------bottom -------------------------- */}
-      <use xlinkHref="#cube" x="121" y="112" />
-      <use xlinkHref="#cube" x="100" y="124" />
-      <use xlinkHref="#cube" x="142" y="124" />
-      <use xlinkHref="#cube" x="121" y="136" />
+      <use xlinkHref="#cube" x="101" y="112" />
+      <use xlinkHref="#cube" x="80" y="124" />
+      <use xlinkHref="#cube" x="122" y="124" />
+      <use xlinkHref="#cube" x="101" y="136" />
 
-      <use ref={bottomDownref} xlinkHref="#cube" x="79" y="136" />
-      <use xlinkHref="#cube" x="163" y="136" />
-      <use xlinkHref="#cube" x="142" y="148" />
-      <use xlinkHref="#cube" x="100" y="148" />
-      <use xlinkHref="#cube" x="121" y="160" />
+      <use ref={bottomDownref} xlinkHref="#cube" x="59" y="136" />
+      <use xlinkHref="#cube" x="143" y="136" />
+      <use xlinkHref="#cube" x="122" y="148" />
+      <use xlinkHref="#cube" x="80" y="148" />
+      <use xlinkHref="#cube" x="101" y="160" />
 
       {/* -------------middle -------------------------- */}
 
-      <use xlinkHref="#cube" x="121" y="88" />
-      <use xlinkHref="#cube" x="100" y="100" />
-      <use xlinkHref="#cube" x="142" y="100" />
-      <use xlinkHref="#cube" x="121" y="112" />
-      <use xlinkHref="#cube" x="79" y="112" />
-      <use xlinkHref="#cube" x="163" y="112" />
+      <use xlinkHref="#cube" x="101" y="88" />
+      <use xlinkHref="#cube" x="80" y="100" />
+      <use xlinkHref="#cube" x="122" y="100" />
+      <use xlinkHref="#cube" x="101" y="112" />
+      <use xlinkHref="#cube" x="59" y="112" />
+      <use xlinkHref="#cube" x="143" y="112" />
       {/*  */}
-      <use ref={middlerightRef} xlinkHref="#cube" x="142" y="124" />
+      <use ref={middlerightRef} xlinkHref="#cube" x="122" y="124" />
       {/*  */}
-      <use xlinkHref="#cube" x="100" y="124" />
-      <use xlinkHref="#cube" x="121" y="136" />
+      <use xlinkHref="#cube" x="80" y="124" />
+      <use xlinkHref="#cube" x="101" y="136" />
 
       {/* -------------upper -------------------------- */}
 
-      <use xlinkHref="#cube" x="121" y="64" />
-      <use ref={upperUpRef} xlinkHref="#cube" x="100" y="76" />
-      <use xlinkHref="#cube" x="142" y="76" />
-      <use ref={secondUpperUpRef} xlinkHref="#cube" x="121" y="88" />
-      <use xlinkHref="#cube" x="79" y="88" />
+      <use xlinkHref="#cube" x="101" y="64" />
+      <use ref={upperUpRef} xlinkHref="#cube" x="80" y="76" />
+      <use xlinkHref="#cube" x="122" y="76" />
+      <use ref={secondUpperUpRef} xlinkHref="#cube" x="101" y="88" />
+      <use xlinkHref="#cube" x="59" y="88" />
       {/*  */}
-      <use ref={upperrightRef} xlinkHref="#cube" x="163" y="88" />
+      <use ref={upperrightRef} xlinkHref="#cube" x="143" y="88" />
       {/*  */}
-      <use xlinkHref="#cube" x="142" y="100" />
-      <use xlinkHref="#cube" x="100" y="100" />
-      <use xlinkHref="#cube" x="121" y="112" />
+      <use xlinkHref="#cube" x="122" y="100" />
+      <use xlinkHref="#cube" x="80" y="100" />
+      <use xlinkHref="#cube" x="101" y="112" />
     </svg>
   );
 }

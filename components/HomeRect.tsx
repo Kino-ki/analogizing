@@ -77,8 +77,8 @@ export default function HomeRect({ hovered }: HomeFigureProps) {
         ref={lineRef}
         x="150"
         y="150"
-        width="301.62"
-        height="301.62"
+        width="300"
+        height="300"
         stroke="black"
         strokeWidth="4"
       />

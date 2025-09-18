@@ -53,7 +53,7 @@ export default function HomeDisplay({
       hoverKey: "obj",
       textArr: obj,
       FigureComponent: HomeCube,
-      imagedivClass: "lg:w-full xl:w-full  ",
+      imagedivClass: "lg:w-full xl:w-full overflow-visible  ",
       divClass: "",
     },
   ];
@@ -75,7 +75,7 @@ export default function HomeDisplay({
     <div className="flex flex-col ">
       {/* ----------------------------------------------Landing -------------------------------------- */}
       <section
-        className="h-[100svh] w-[100svw] flex flex-col justify-end bg-cover lg:bg-contain bg-center bg-no-repeat"
+        className="h-[100svh] w-[100svw] flex flex-col justify-end bg-cover lg:bg-contain bg-center bg-no-repeat overflow-"
         style={{ backgroundImage: `url(${desktophomebg})` }}
       >
         <div className="h-full w-full bg-lightgrey/10 flex lg:flex-col lg:justify-end ">
