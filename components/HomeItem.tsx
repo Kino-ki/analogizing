@@ -11,7 +11,7 @@ type HomeItemProps = {
   imageClass?: string;
   imagedivClass?: string;
   hovered: boolean;
-  onMouseEnter: () => void;
+  onPointerMove: () => void;
   onMouseLeave: () => void;
 };
 
@@ -22,15 +22,15 @@ export default function HomeItem({
   imagedivClass,
   FigureComponent,
   hovered,
-  onMouseEnter,
+  onPointerMove,
   onMouseLeave,
 }: HomeItemProps) {
   return (
     <a
       href={href}
-      onMouseEnter={onMouseEnter}
+      onPointerMove={onPointerMove}
       onMouseLeave={onMouseLeave}
-      className={`flex flex-col justify-end  lg:justify-between items-center lg:w-1/3  lg:h-full h-1/3 lg:py-10  overflow-hidden ${divClass} `}
+      className={`flex flex-col justify-around  lg:justify-between items-center lg:w-1/3  lg:h-full h-1/3 lg:py-10 overflow-hidden ${divClass} `}
     >
       <MarqueeRow textArr={textArr} hovered={hovered} />
       <div

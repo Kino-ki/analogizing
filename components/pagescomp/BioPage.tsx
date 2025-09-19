@@ -43,6 +43,7 @@ export default function BioPage({ bioData }: BioPageProps) {
           endTrigger: "#stop-parallax",
           end: "-5% 80%",
           pin: true,
+          pinSpacing: true,
           scrub: 2,
           // markers: true,
         });

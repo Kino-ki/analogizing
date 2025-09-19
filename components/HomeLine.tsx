@@ -10,24 +10,24 @@ type HomeFigureProps = {
 gsap.registerPlugin(ScrollTrigger);
 
 export default function HomeLine({ hovered }: HomeFigureProps) {
-  const lineRef = useRef<SVGLineElement | null>(null);
+  const RectRef = useRef<SVGLineElement | null>(null);
   const tlRef = useRef<gsap.core.Timeline | null>(null);
 
   useEffect(() => {
-    if (!lineRef.current) return;
+    if (!RectRef.current) return;
 
-    if (lineRef.current) {
+    if (RectRef.current) {
       const mm = gsap.matchMedia();
-      mm.add("(min-width: 1023px)", () => {
+      mm.add("(min-width: 1024px)", () => {
         gsap.fromTo(
-          lineRef.current,
+          RectRef.current,
           { attr: { x1: 190, x2: 210 } },
           {
             attr: { x1: 0, x2: 400 },
             duration: 3,
             ease: "power2.out",
             scrollTrigger: {
-              trigger: lineRef.current,
+              trigger: RectRef.current,
               start: "top 80%",
               end: "top 50%",
               // markers: true,
@@ -36,25 +36,52 @@ export default function HomeLine({ hovered }: HomeFigureProps) {
           }
         );
       });
+      mm.add("(max-width: 1023px)", () => {
+        gsap.fromTo(
+          RectRef.current,
+          { attr: { x1: 190, x2: 210 } },
+          {
+            attr: { x1: 0, x2: 400 },
+            duration: 3,
+            ease: "elastic.out",
+            scrollTrigger: {
+              trigger: RectRef.current,
+              start: "top 60%",
+              end: "top 30%",
+              // markers: true,
+              scrub: 5,
+            },
+          }
+        );
+      });
     }
   }, []);
 
+  // ----------------touch event action---------------------------------
+
   useEffect(() => {
-    if (!lineRef.current) return;
+    if (!RectRef.current) return;
     const mm = gsap.matchMedia();
     mm.add("(min-width: 1024px)", () => {
       tlRef.current = gsap
         .timeline({ paused: true })
-        .to(lineRef.current, {
-          attr: { x1: 40, x2: 360 },
-          duration: 0.8,
-          ease: "power3.inOut",
-        })
+        .fromTo(
+          RectRef.current,
+          {
+            attr: { x1: 0, x2: 400 },
+          },
+
+          {
+            attr: { x1: 40, x2: 360 },
+            duration: 0.8,
+            ease: "power3.inOut",
+          }
+        )
         .to(
-          lineRef.current,
+          RectRef.current,
           {
             rotation: 110, // degrees
-            transformOrigin: "160px", // rotate around center
+            transformOrigin: "50% 50%", // rotate around center
             duration: 3,
             ease: "elastic.out",
           },
@@ -72,13 +99,13 @@ export default function HomeLine({ hovered }: HomeFigureProps) {
   }, [hovered]);
 
   return (
-    <svg viewBox="0 0 400 400" className="lg:w-[90%] xl:w-full">
+    <svg viewBox="0 0 400 400" className="w-[90%] xl:w-full overflow-visible">
       <line
-        ref={lineRef}
+        ref={RectRef}
         x1="0"
-        y1="150"
+        y1="200"
         x2="400"
-        y2="150"
+        y2="200"
         stroke="black"
         strokeWidth="4"
       />

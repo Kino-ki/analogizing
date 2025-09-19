@@ -6,7 +6,7 @@ type MarqueeRowProps = {
 export default function MarqueeRow({ textArr, hovered }: MarqueeRowProps) {
   return (
     <div
-      className={`flex gap-20 animate-marquee border-y border-darkgrey py-2 transition-opacity ease-in-out delay-150 ${
+      className={`flex gap-20 animate-marquee border-y border-darkgrey/30 py-2 transition-opacity ease-in-out delay-150 ${
         hovered ? "opacity-90" : "opacity-0"
       }`}
     >

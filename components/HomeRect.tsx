@@ -18,12 +18,12 @@ export default function HomeRect({ hovered }: HomeFigureProps) {
 
     if (lineRef.current) {
       const mm = gsap.matchMedia();
-      mm.add("(min-width: 1023px)", () => {
+      mm.add("(min-width: 1024px)", () => {
         gsap.fromTo(
           lineRef.current,
-          { attr: { x: 150, y: 150, width: 5, height: 5 } },
+          { attr: { x: 50, y: 50, width: 5, height: 5 } },
           {
-            attr: { x: 150, y: 150, width: 300, height: 300 },
+            attr: { x: 50, y: 50, width: 300, height: 300 },
             duration: 3,
             ease: "power2.out",
             scrollTrigger: {
@@ -36,21 +36,47 @@ export default function HomeRect({ hovered }: HomeFigureProps) {
           }
         );
       });
+      mm.add("(max-width: 1023px)", () => {
+        gsap.fromTo(
+          lineRef.current,
+          { attr: { x: 50, y: 50, width: 5, height: 5 } },
+          {
+            attr: { x: 50, y: 50, width: 300, height: 300 },
+            duration: 3,
+            ease: "power2.out",
+            scrollTrigger: {
+              trigger: lineRef.current,
+              start: "top 70%",
+              end: "top 40%",
+              // markers: true,
+              scrub: 8,
+            },
+          }
+        );
+      });
     }
   }, []);
+
+  // ----------------touch event action---------------------------------
 
   useEffect(() => {
     if (!lineRef.current) return;
 
     const mm = gsap.matchMedia();
-    mm.add("(min-width: 1023px)", () => {
+    mm.add("(min-width: 1024px)", () => {
       tlRef.current = gsap
         .timeline({ paused: true })
-        .to(lineRef.current, {
-          attr: { x: 165, y: 165, width: 270, height: 270 }, // shrink
-          duration: 0.5,
-          ease: "power3.inOut",
-        })
+        .fromTo(
+          lineRef.current,
+          {
+            attr: { x: 50, y: 50, width: 300, height: 300 },
+          },
+          {
+            attr: { x: 65, y: 65, width: 270, height: 270 }, // shrink
+            duration: 0.5,
+            ease: "power3.inOut",
+          }
+        )
         .to(
           lineRef.current,
           {
@@ -62,6 +88,19 @@ export default function HomeRect({ hovered }: HomeFigureProps) {
           ">"
         );
     });
+    mm.add("(max-width: 1023px)", () => {
+      tlRef.current = gsap.timeline({ paused: true }).fromTo(
+        lineRef.current,
+        {
+          attr: { x: 50, y: 50, width: 300, height: 300 },
+        },
+        {
+          attr: { x: 65, y: 65, width: 270, height: 270 }, // shrink
+          duration: 0.5,
+          ease: "power3.inOut",
+        }
+      );
+    });
   }, []);
 
   useEffect(() => {
@@ -72,11 +111,15 @@ export default function HomeRect({ hovered }: HomeFigureProps) {
     }
   }, [hovered]);
   return (
-    <svg viewBox="0 0 600 600" fill="none" className="w-full h-auto mx-auto ">
+    <svg
+      viewBox="0 0 400 400"
+      fill="none"
+      className=" lg:w-full h-full mx-auto "
+    >
       <rect
         ref={lineRef}
-        x="150"
-        y="150"
+        x="50"
+        y="50"
         width="300"
         height="300"
         stroke="black"

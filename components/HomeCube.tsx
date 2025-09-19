@@ -19,7 +19,7 @@ export default function HomeCube({ hovered }: HomeFigureProps) {
 
     if (cubeRef.current) {
       const mm = gsap.matchMedia();
-      mm.add("(min-width: 1023px)", () => {
+      mm.add("(min-width: 1024px)", () => {
         const tl = gsap.timeline({
           scrollTrigger: {
             trigger: cubeRef.current,
@@ -79,8 +79,70 @@ export default function HomeCube({ hovered }: HomeFigureProps) {
           "<"
         );
       });
+      mm.add("(max-width: 1023px)", () => {
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: cubeRef.current,
+            start: "top 80%",
+            end: "80% bottom",
+            // markers: true,
+            scrub: 1,
+          },
+        });
+        tl.fromTo(
+          upperrightRef.current,
+          { attr: { x: 200 } },
+          {
+            attr: { x: 143 },
+            // duration: 1,
+            ease: "power2.out",
+          }
+        );
+        tl.fromTo(
+          upperUpRef.current,
+          { attr: { y: 20 } },
+          {
+            attr: { y: 76 },
+            // duration: 1,
+            ease: "power2.out",
+          },
+          "<"
+        );
+        tl.fromTo(
+          secondUpperUpRef.current,
+          { attr: { y: 40 } },
+          {
+            attr: { y: 88 },
+            // duration: 1,
+            ease: "power2.out",
+          },
+          "<"
+        );
+        tl.fromTo(
+          bottomDownref.current,
+          { attr: { y: 200 } },
+          {
+            attr: { y: 136 },
+            // duration: 1,
+            ease: "power2.out",
+          },
+          "<"
+        );
+        tl.fromTo(
+          middlerightRef.current,
+          { attr: { x: 230 } },
+          {
+            attr: { x: 122 },
+            // duration: 1,
+            ease: "power2.out",
+          },
+          "<"
+        );
+      });
     }
   }, []);
+
+  // ----------------touch event action---------------------------------
 
   useEffect(() => {
     if (!cubeRef.current) return;
@@ -88,8 +150,9 @@ export default function HomeCube({ hovered }: HomeFigureProps) {
     mm.add("(min-width: 1024px)", () => {
       tlRef.current = gsap
         .timeline({ paused: true })
-        .to(
+        .fromTo(
           upperrightRef.current,
+          { attr: { x: 143 } },
           {
             attr: { x: 200 },
             duration: 2.5,
@@ -97,22 +160,31 @@ export default function HomeCube({ hovered }: HomeFigureProps) {
           },
           0
         )
-        .to(
+        .fromTo(
           upperUpRef.current,
           {
-            attr: { y: 10 },
+            attr: { y: 76 },
+          },
+          {
+            attr: { y: 0 },
             duration: 4,
             ease: "power2.out",
           },
           0
         )
-        .to(
+        .fromTo(
           secondUpperUpRef.current,
+          {
+            attr: { y: 88 },
+          },
           { attr: { y: 40 }, duration: 2, ease: "power2.out" },
           0
         )
-        .to(
+        .fromTo(
           bottomDownref.current,
+          {
+            attr: { y: 136 },
+          },
           { attr: { y: 200 }, duration: 3, ease: "power2.out" },
           0
         );
@@ -132,7 +204,7 @@ export default function HomeCube({ hovered }: HomeFigureProps) {
     <svg
       ref={cubeRef}
       viewBox="0 0 250 250"
-      className=" items-center mx-auto h-full overflow-visible"
+      className=" scale-125 lg:scale-100 overflow-visible"
       xmlns="http://www.w3.org/2000/svg"
       xmlnsXlink="http://www.w3.org/1999/xlink"
     >

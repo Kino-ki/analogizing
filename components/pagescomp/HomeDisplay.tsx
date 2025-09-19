@@ -4,8 +4,6 @@ import ScrollTrigger from "gsap/dist/ScrollTrigger";
 import ScrollSmoother from "gsap/dist/ScrollSmoother";
 import { useEffect, useState } from "react";
 import lineimg from "@/public/images/line.svg";
-import cubeimg from "@/public/images/cube.svg";
-import rectangleimg from "@/public/images/rectangle.svg";
 import { HomeTypes } from "@/types/homemenuTypes";
 import HomeItem from "../HomeItem";
 import HomeLine from "../HomeLine";
@@ -38,22 +36,24 @@ export default function HomeDisplay({
       imagewidth: 3,
       FigureComponent: HomeLine,
       imagedivClass:
-        "  w-[40%] md:w-[30%] lg:w-[70%] h-2/3 md:h-[75%] lg:h-[39%] ",
+        "  w-[60%] md:w-[50%]  lg:w-[70%] h-2/3 md:h-[75%] lg:h-[39%] ",
+      divClass: "pt-10",
     },
     {
       href: "/gallery/2D",
       hoverKey: "img",
       textArr: img,
       FigureComponent: HomeRect,
-      imagedivClass: "md:w-1/2 lg:w-[90%] xl:w-full",
-      divClass: "  lg:border-x border-linegrey/30 ",
+      imagedivClass: "w-[60%] h-[100%] lg:w-[80%] xl:w-[70%] ",
+      divClass: "  lg:border-x lg:border-linegrey/30  md:pb-0 pb-5",
     },
     {
       href: "/gallery/3D",
       hoverKey: "obj",
       textArr: obj,
       FigureComponent: HomeCube,
-      imagedivClass: "lg:w-full xl:w-full overflow-visible  ",
+      imagedivClass:
+        "h-[90%] w-2/3 lg:h-[55%] xl:h-[70%] lg:w-full xl:w-full overflow-visible  ",
       divClass: "",
     },
   ];
@@ -65,6 +65,8 @@ export default function HomeDisplay({
       content: "#smooth-content",
       smooth: 1.5,
       effects: true,
+      smoothTouch: 0.1,
+      normalizeScroll: true,
     });
   }, []);
   const handleMouse = (e: string) => {
@@ -96,14 +98,14 @@ export default function HomeDisplay({
           </div>
         </div>
       </section>
-      <section className="h-[100vh] flex flex-col lg:flex-row overflow-hidden ">
+      <section className="h-[100svh] flex flex-col lg:flex-row overflow-hidden ">
         {/* ------------------------------------------------TXT ---------------------------------------------- */}
         {items.map((item, i) => (
           <HomeItem
             key={i}
             {...item}
             hovered={ishovered === item.hoverKey}
-            onMouseEnter={() => handleMouse(item.hoverKey)}
+            onPointerMove={() => handleMouse(item.hoverKey)}
             onMouseLeave={() => handleMouse("")}
           />
         ))}
