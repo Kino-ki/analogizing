@@ -39,7 +39,7 @@ export default function BioPage({ bioData }: BioPageProps) {
       imgRef.current.forEach((el) => {
         ScrollTrigger.create({
           trigger: el,
-          start: "top 8%",
+          start: "top 9%",
           endTrigger: "#stop-parallax",
           end: "-5% 80%",
           pin: true,

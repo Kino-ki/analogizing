@@ -75,7 +75,7 @@ export default function WorksDetailsDisplay({
 
   return (
     <div className="flex flex-col">
-      <div className=" flex flex-col gap-20  h-fit py-[6rem] lg:py-[8.5rem] md:px-10  lg:gap-[10rem]  lg:pl-[2.5rem]  xl:gap-[20rem] xl:px-[5.5rem]  ">
+      <div className=" flex flex-col gap-20  h-fit py-[3rem] md:py-[6rem] lg:py-[8.5rem] px-6 md:px-10  lg:gap-[10rem]  lg:pl-[2.5rem]  xl:gap-[20rem] xl:px-[5.5rem]  ">
         {data ? (
           data.map((work, index) => (
             <section
@@ -86,7 +86,7 @@ export default function WorksDetailsDisplay({
               }}
               className="flex flex-col  py-5 lg:flex-row lg:justify-between  lg:h-fit"
             >
-              <div className="text-col flex flex-col md:h-auto lg:gap-5 xl:gap-8 items-start w-full xl:w-1/2">
+              <div className="text-col flex flex-col md:h-auto gap-5 md:gap-10 lg:gap-5 xl:gap-8 items-start w-full xl:w-1/2">
                 {work.title && work.displayTitle ? (
                   <h2 className="font-urbanist capitalize text-[3rem]">
                     {work.title}{" "}
@@ -94,11 +94,11 @@ export default function WorksDetailsDisplay({
                 ) : (
                   <div className="h-[3rem] "></div>
                 )}
-                <div className="flex md:flex-row justify-between w-full lg:px-0 px-3 lg:flex-col">
+                <div className="flex justify-between w-full lg:px-0 flex-col gap-2">
                   {work.categories && (
-                    <div className="flex xl:hidden justify-end lg:pb-5 categoriy-stick">
+                    <div className="flex xl:hidden justify-start lg:pb-5 categoriy-stick -mx-10">
                       <p className="text-xl text-darkgrey my-auto text-end flex  items-center  ">
-                        <span className="bg-darkgrey lg:hidden h-[1px] lg:w-[3rem] ">
+                        <span className="bg-darkgrey h-[1px] w-[3rem] md:w-[4rem] lg:w-[3rem] ">
                           {" "}
                         </span>
                         {work.categories}
@@ -107,7 +107,7 @@ export default function WorksDetailsDisplay({
                     </div>
                   )}
                   {work.creationDate ? (
-                    <p className="text-2xl font-urbanist lg:text-start md:text-end   xl:px-3">
+                    <p className="text-lg font-urbanist text-start">
                       {" "}
                       {work.creationDate}{" "}
                     </p>
@@ -115,29 +115,29 @@ export default function WorksDetailsDisplay({
                     <p className="h-[2rem] "></p>
                   )}
                 </div>
-                <div className="lg:hidden flex py-10">
+                <div className="lg:hidden flex ">
                   {work.projectImage && (
-                    <div className="relative h-[90svh] w-[90svw] lg:h-[90svh] lg:w-[35rem] xl:h-[53rem] xl:w-[37rem] flex justify-end  ">
+                    <div className="relative w-[90svw]  flex flex-col justify-center bg-red-100  ">
                       <Image
                         src={work.projectImage}
                         alt={work.title}
-                        fill
-                        className="object-contain   "
+                        width={800}
+                        height={0}
+                        className="object-contain "
                       />
                     </div>
                   )}
                 </div>
 
                 {work.longDescription ? (
-                  <div className="lg:text-lg xl:text-xl">
+                  <div className=" md:text-xl lg:text-lg xl:text-xl">
                     <PortableText value={work.longDescription} />
                   </div>
                 ) : (
                   <div className="h-auto"></div>
                 )}
                 {work.credits ? (
-                  <div className="pt-5 lg:text-xl lg:pt-0 xl:text-2xl text-darkgrey">
-                    <p className="underline underline-offset-2">Credits: </p>
+                  <div className="pt-5 lg:text-xl lg:pt-0 xl:text-xl text-darkgrey">
                     <PortableText value={work.credits} />
                   </div>
                 ) : (
@@ -163,7 +163,7 @@ export default function WorksDetailsDisplay({
                       src={work.projectImage}
                       alt={work.title}
                       fill
-                      className="object-contain  object-top-left "
+                      className="object-contain lg:object-top-right xl:object-top-left "
                     />
                   </div>
                 ) : (

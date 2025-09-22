@@ -3,7 +3,7 @@
 import cross from "@/public/images/icons/cross.svg";
 import menuburger from "@/public/images/icons/navburger.svg";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 type MenuItem = {
   href: string;
@@ -23,6 +23,16 @@ export default function DesktopMenu({ bgimage, menuItems }: DesktopMenuProps) {
   const closeMenu = () => {
     setIsOpen(false);
   };
+
+  useEffect(() => {
+    if (isOpen) {
+      document.body.classList.add("overflow-hidden");
+    } else {
+      document.body.classList.remove("overflow-hidden");
+    }
+
+    return () => document.body.classList.remove("overflow-hidden");
+  }, [isOpen]);
   return (
     <div className="relative">
       <section>
@@ -31,7 +41,7 @@ export default function DesktopMenu({ bgimage, menuItems }: DesktopMenuProps) {
         </div>
       </section>
       {isOpen && (
-        <section className=" w-screen h-screen fixed inset-0 z-50 flex justify-between backdrop-blur-lg ">
+        <section className=" w-screen h-screen fixed inset-0 z-50 flex justify-between backdrop-blur-lg overflow-y-auto ">
           <div className="bg-lightgrey flex flex-col  w-[90%] h-[95%]  relative  ">
             <div
               className=" w-screen h-screen absolute bg-no-repeat bg-bottom-right  bg-contain "

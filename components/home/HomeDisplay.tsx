@@ -5,10 +5,10 @@ import ScrollSmoother from "gsap/dist/ScrollSmoother";
 import { useEffect, useState } from "react";
 import lineimg from "@/public/images/line.svg";
 import { HomeTypes } from "@/types/homemenuTypes";
-import HomeItem from "../HomeItem";
-import HomeLine from "../HomeLine";
-import HomeRect from "../HomeRect";
-import HomeCube from "../HomeCube";
+import HomeItem from "./HomeItem";
+import HomeLine from "./HomeLine";
+import HomeRect from "./HomeRect";
+import HomeCube from "./HomeCube";
 
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
 
@@ -45,7 +45,7 @@ export default function HomeDisplay({
       textArr: img,
       FigureComponent: HomeRect,
       imagedivClass: "w-[60%] h-[100%] lg:w-[80%] xl:w-[70%] ",
-      divClass: "  lg:border-x lg:border-linegrey/30  md:pb-0 pb-5",
+      divClass: "  lg:border-x lg:border-linegrey/30  md:pb-0 pb-10",
     },
     {
       href: "/gallery/3D",
@@ -53,7 +53,7 @@ export default function HomeDisplay({
       textArr: obj,
       FigureComponent: HomeCube,
       imagedivClass:
-        "h-[90%] w-2/3 lg:h-[55%] xl:h-[70%] lg:w-full xl:w-full overflow-visible  ",
+        "h-[90%] w-2/3 lg:h-[55%] xl:h-[70%] lg:w-full xl:w-full overflow-visible  lg:pb-0 pb-3",
       divClass: "",
     },
   ];
@@ -77,24 +77,26 @@ export default function HomeDisplay({
     <div className="flex flex-col ">
       {/* ----------------------------------------------Landing -------------------------------------- */}
       <section
-        className="h-[100svh] w-[100svw] flex flex-col justify-end bg-cover lg:bg-contain bg-center bg-no-repeat overflow-"
+        className="h-[100svh] w-[100svw] flex flex-col justify-end bg-auto lg:bg-contain bg-center bg-no-repeat "
         style={{ backgroundImage: `url(${desktophomebg})` }}
       >
         <div className="h-full w-full bg-lightgrey/10 flex lg:flex-col lg:justify-end ">
           <div className="flex lg:flex-row flex-col w-full justify-between py-20 lg:px-10 font-urbanist pb-[3rem] ">
-            <div className=" flex flex-col w-full gap-8 justify-center">
+            <div className=" flex flex-col w-full gap-8 lg-gap-4 xl:gap-8 justify-center">
               <h1 className="flex justify-center lg:justify-start md:text-8xl  text-7xl pt-1 pb-3 md:pb-4 lg:py-0 bg-lightgrey lg:bg-transparent">
                 {" "}
                 {h1}{" "}
               </h1>
-              <h2 className="text-xl md:text-2xl lg:text-4xl lg:px-10 py-2 lg:py-0 bg-lightgrey lg:bg-transparent w-[45%] md:w-[35%] lg:w-full flex ">
+              <h2 className="text-xl md:text-2xl lg:text-3xl xl:text-4xl xl:px-10 py-2 lg:py-0 bg-lightgrey lg:bg-transparent w-[45%] md:w-[35%] lg:w-full flex ">
                 <span className="lg:hidden w-[20%] h-[1px] my-auto bg-black "></span>{" "}
                 {name}
               </h2>
             </div>
-            <h3 className="text-darkgrey flex flex-col justify-end lg:text-4xl lg:px-10">
-              {email}
-            </h3>
+            <div className="flex flex-col justify-end w-full items-end lg:pb-0 pb-5 md:pb-10">
+              <h3 className="flex justify-end font-light text-2xl md:text-3xl  xl:text-4xl px-2 lg:px-0 w-[75%] md:w-1/2  xl:px-10 lg:bg-transparent lg:py-0 py-2  bg-lightgrey h-fit ">
+                {email}
+              </h3>
+            </div>
           </div>
         </div>
       </section>

@@ -39,7 +39,8 @@ export const imagesSchema = defineType({
         list: [
           { title: "collage", value: "collage" },
           { title: "impression", value: "impression" },
-          { title: "photo", value: "photo" },
+          { title: "dessin", value: "dessin" },
+          { title: "photographie", value: "photographie" },
         ],
       },
     }),

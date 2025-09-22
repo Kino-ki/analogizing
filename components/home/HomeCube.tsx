@@ -12,186 +12,166 @@ export default function HomeCube({ hovered }: HomeFigureProps) {
   const upperUpRef = useRef(null);
   const secondUpperUpRef = useRef(null);
   const bottomDownref = useRef(null);
+  const middleLeftRef = useRef(null);
   const cubeRef = useRef(null);
   const tlRef = useRef<gsap.core.Timeline | null>(null);
   useEffect(() => {
     if (!cubeRef.current) return;
 
-    if (cubeRef.current) {
-      const mm = gsap.matchMedia();
-      mm.add("(min-width: 1024px)", () => {
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: cubeRef.current,
-            start: "20% 65%",
-            end: "top 25%",
-            // markers: true,
-            scrub: 10,
-          },
-        });
-        tl.fromTo(
-          upperrightRef.current,
-          { attr: { x: 200 } },
-          {
-            attr: { x: 143 },
-            duration: 2.5,
-            ease: "power2.out",
-          }
-        );
-        tl.fromTo(
+    const mm = gsap.matchMedia();
+
+    // ---------- Scroll Animations ----------
+    mm.add("(min-width: 1024px)", () => {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: cubeRef.current,
+          start: "20% 65%",
+          end: "top 25%",
+          scrub: 10,
+          // markers: true,
+        },
+      });
+
+      tl.fromTo(
+        upperrightRef.current,
+        { attr: { x: 200 } },
+        { attr: { x: 143 }, duration: 2.5, ease: "power2.out" }
+      )
+        .fromTo(
           upperUpRef.current,
           { attr: { y: 0 } },
-          {
-            attr: { y: 76 },
-            duration: 4,
-            ease: "power2.out",
-          },
+          { attr: { y: 76 }, duration: 4, ease: "power2.out" },
           "<"
-        );
-        tl.fromTo(
+        )
+        .fromTo(
           secondUpperUpRef.current,
           { attr: { y: 40 } },
-          {
-            attr: { y: 88 },
-            duration: 2,
-            ease: "power2.out",
-          },
+          { attr: { y: 88 }, duration: 2, ease: "power2.out" },
           "<"
-        );
-        tl.fromTo(
+        )
+        .fromTo(
           bottomDownref.current,
           { attr: { y: 200 } },
-          {
-            attr: { y: 136 },
-            duration: 3,
-            ease: "power2.out",
-          },
+          { attr: { y: 136 }, duration: 3, ease: "power2.out" },
           "<"
-        );
-        tl.fromTo(
+        )
+        .fromTo(
           middlerightRef.current,
           { attr: { x: 230 } },
-          {
-            attr: { x: 122 },
-            duration: 1.5,
-            ease: "power2.out",
-          },
+          { attr: { x: 122 }, duration: 1.5, ease: "power2.out" },
           "<"
         );
+    });
+
+    mm.add("(max-width: 1023px)", () => {
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: cubeRef.current,
+          start: "top 80%",
+          end: "80% bottom",
+          scrub: 1,
+          // markers: true,
+        },
       });
-      mm.add("(max-width: 1023px)", () => {
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: cubeRef.current,
-            start: "top 80%",
-            end: "80% bottom",
-            // markers: true,
-            scrub: 1,
-          },
-        });
-        tl.fromTo(
-          upperrightRef.current,
-          { attr: { x: 200 } },
-          {
-            attr: { x: 143 },
-            // duration: 1,
-            ease: "power2.out",
-          }
-        );
-        tl.fromTo(
+
+      tl.fromTo(
+        upperrightRef.current,
+        { attr: { x: 200 } },
+        { attr: { x: 143 }, ease: "power2.out" }
+      )
+        .fromTo(
           upperUpRef.current,
           { attr: { y: 20 } },
-          {
-            attr: { y: 76 },
-            // duration: 1,
-            ease: "power2.out",
-          },
+          { attr: { y: 76 }, ease: "power2.out" },
           "<"
-        );
-        tl.fromTo(
+        )
+        .fromTo(
           secondUpperUpRef.current,
           { attr: { y: 40 } },
-          {
-            attr: { y: 88 },
-            // duration: 1,
-            ease: "power2.out",
-          },
+          { attr: { y: 88 }, ease: "power2.out" },
           "<"
-        );
-        tl.fromTo(
+        )
+        .fromTo(
           bottomDownref.current,
           { attr: { y: 200 } },
-          {
-            attr: { y: 136 },
-            // duration: 1,
-            ease: "power2.out",
-          },
+          { attr: { y: 136 }, ease: "power2.out" },
           "<"
-        );
-        tl.fromTo(
+        )
+        .fromTo(
           middlerightRef.current,
           { attr: { x: 230 } },
-          {
-            attr: { x: 122 },
-            // duration: 1,
-            ease: "power2.out",
-          },
+          { attr: { x: 122 }, ease: "power2.out" },
           "<"
         );
-      });
-    }
-  }, []);
+    });
 
-  // ----------------touch event action---------------------------------
-
-  useEffect(() => {
-    if (!cubeRef.current) return;
-    const mm = gsap.matchMedia();
+    // ---------- Hover / Touch Timeline ----------
     mm.add("(min-width: 1024px)", () => {
       tlRef.current = gsap
         .timeline({ paused: true })
         .fromTo(
           upperrightRef.current,
           { attr: { x: 143 } },
-          {
-            attr: { x: 200 },
-            duration: 2.5,
-            ease: "power2.out",
-          },
+          { attr: { x: 200 }, duration: 2.5, ease: "power2.out" },
           0
         )
         .fromTo(
           upperUpRef.current,
-          {
-            attr: { y: 76 },
-          },
-          {
-            attr: { y: 0 },
-            duration: 4,
-            ease: "power2.out",
-          },
+          { attr: { y: 76 } },
+          { attr: { y: 0 }, duration: 4, ease: "power2.out" },
           0
         )
         .fromTo(
           secondUpperUpRef.current,
-          {
-            attr: { y: 88 },
-          },
+          { attr: { y: 88 } },
           { attr: { y: 40 }, duration: 2, ease: "power2.out" },
           0
         )
         .fromTo(
           bottomDownref.current,
-          {
-            attr: { y: 136 },
-          },
+          { attr: { y: 136 } },
           { attr: { y: 200 }, duration: 3, ease: "power2.out" },
           0
         );
-
-      return () => mm.revert();
     });
+    mm.add("(max-width: 1023px)", () => {
+      tlRef.current = gsap
+        .timeline({ paused: true })
+        .fromTo(
+          upperrightRef.current,
+          { attr: { x: 143 } },
+          { attr: { x: 173 }, duration: 2, ease: "power2.out" },
+          0
+        )
+        .fromTo(
+          upperUpRef.current,
+          { attr: { y: 76 } },
+          { attr: { y: 50 }, duration: 1, ease: "power2.out" },
+          0
+        )
+        .fromTo(
+          secondUpperUpRef.current,
+          { attr: { y: 88 } },
+          { attr: { y: 70 }, duration: 1.5, ease: "power2.out" },
+          0
+        )
+        .fromTo(
+          bottomDownref.current,
+          { attr: { y: 136 } },
+          { attr: { y: 156 }, duration: 0.5, ease: "power2.out" },
+          0
+        )
+        .fromTo(
+          middleLeftRef.current,
+          { attr: { x: 59 } },
+          { attr: { x: 20 }, duration: 0.5, ease: "power2.out" },
+          0
+        );
+    });
+
+    return () => mm.revert(); // cleanup everything on unmount
   }, []);
+
   useEffect(() => {
     if (!tlRef.current) return;
     if (hovered) {
@@ -253,7 +233,7 @@ export default function HomeCube({ hovered }: HomeFigureProps) {
       <use xlinkHref="#cube" x="80" y="100" />
       <use xlinkHref="#cube" x="122" y="100" />
       <use xlinkHref="#cube" x="101" y="112" />
-      <use xlinkHref="#cube" x="59" y="112" />
+      <use ref={middleLeftRef} xlinkHref="#cube" x="59" y="112" />
       <use xlinkHref="#cube" x="143" y="112" />
       {/*  */}
       <use ref={middlerightRef} xlinkHref="#cube" x="122" y="124" />

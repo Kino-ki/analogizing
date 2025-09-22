@@ -38,8 +38,8 @@ export const textSchema = defineType({
       options: {
         list: [
           { title: "poésie", value: "poésie" },
-          { title: "traduction littéraire", value: "traduction littéraire" },
-          { title: "essais", value: "essais" },
+          { title: "traduction", value: "traduction" },
+          { title: "essais etc.", value: "essais etc." },
         ],
       },
     }),

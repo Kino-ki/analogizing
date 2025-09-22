@@ -1,4 +1,4 @@
-import HomeDisplay from "@/components/pagescomp/HomeDisplay";
+import HomeDisplay from "@/components/home/HomeDisplay";
 import {
   getimgfilters,
   getobjfilters,

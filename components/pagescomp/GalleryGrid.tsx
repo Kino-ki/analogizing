@@ -49,6 +49,7 @@ export default function GalleryGrid({
         gsap.to(el, {
           x: "-100%",
           duration: 0.3,
+          delay: 0.1,
           ease: "power2.in",
         });
       }
@@ -69,7 +70,7 @@ export default function GalleryGrid({
         {artworks.map((data, i) => (
           <Link key={i} href={`/works/${galleryType}/#${data.slug}`}>
             <div
-              onMouseEnter={() => handleMouseEnter(data._id)}
+              onPointerMove={() => handleMouseEnter(data._id)}
               onMouseLeave={handleMouseLeave}
               className="h-fit w-fit relative overflow-hidden"
             >
@@ -79,7 +80,7 @@ export default function GalleryGrid({
                 ) : (
                   <div className="flex flex-col justify-start gap-8 border border-linegrey/30 h-full p-3">
                     {data.title && data.displayTitle ? (
-                      <h2 className="capitalize font-urbanist text-4xl">
+                      <h2 className="capitalize font-urbanist md:text-3xl text-4xl">
                         {data.title}
                       </h2>
                     ) : (
@@ -93,7 +94,9 @@ export default function GalleryGrid({
               </div>
               {data.thumbnailImage && (
                 <div
-                  ref={(el) => (boxRefs.current[data._id] = el)}
+                  ref={(el) => {
+                    boxRefs.current[data._id] = el;
+                  }}
                   className={` 
               absolute inset-0 bg-lightgrey/95 flex items-start justify-start p-4 -translate-x-full
             `}
@@ -107,7 +110,7 @@ export default function GalleryGrid({
                       <div></div>
                     )}
                     {data.shortDescription && (
-                      <div className="text-lg capitalize">
+                      <div className="md:text-base first-letter:capitalize">
                         <PortableText value={data.shortDescription} />
                       </div>
                     )}
