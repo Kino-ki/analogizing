@@ -3,9 +3,12 @@ import { PortableTextBlock } from "next-sanity";
 export type BioTypes = {
   _id: string;
   firstImage: string;
-  firstText: PortableTextBlock[];
+  firstTextfr: PortableTextBlock[];
+  firstTexteng: PortableTextBlock[];
   secondImage: string;
-  secondText: PortableTextBlock[];
-  optionalText: PortableTextBlock[];
+  secondTextfr: PortableTextBlock[];
+  secondTexteng: PortableTextBlock[];
+  optionalTextfr: PortableTextBlock[];
+  optionalTexteng: PortableTextBlock[];
   email: string;
 };

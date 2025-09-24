@@ -60,23 +60,39 @@ export default function GalleryGrid({
     setIsHovered(id);
   };
 
-  const handleMouseLeave = () => {
+  const handleMouseLeave = (id: string) => {
+    const box = boxRefs.current[id];
+    if (box) {
+      gsap.to(box, {
+        x: "-100%",
+        duration: 0.3,
+        delay: 0.2,
+        ease: "power2.inOut",
+      });
+    }
     setIsHovered(null);
   };
 
   return (
     <div className=" w-full flex justify-center ">
-      <div className=" flex flex-col items-center gap-10  md:grid grid-cols-2 md:gap-[3rem] md:w-[85%] lg:grid-cols-3 lg:w-[90%]  xl:grid-cols-5  xl:w-[95%]    ">
+      <div className=" flex flex-col items-center gap-10  md:grid grid-cols-2 md:gap-[3rem] md:w-[85%] lg:grid-cols-3 lg:w-[90%]  xl:grid-cols-4 2xl:grid-cols-5  xl:w-[95%]    ">
         {artworks.map((data, i) => (
           <Link key={i} href={`/works/${galleryType}/#${data.slug}`}>
             <div
               onPointerMove={() => handleMouseEnter(data._id)}
-              onMouseLeave={handleMouseLeave}
+              onMouseLeave={() => handleMouseLeave(data._id)}
               className="h-fit w-fit relative overflow-hidden"
             >
-              <div className="w-[18.2794rem] h-[26.25rem] ">
+              <div className="w-[18.2794rem] h-[26.25rem] relative ">
                 {data.thumbnailImage ? (
-                  <Image src={data.thumbnailImage} fill alt={data.title} />
+                  <Image
+                    priority
+                    fetchPriority="high"
+                    src={data.thumbnailImage}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    alt={data.title}
+                  />
                 ) : (
                   <div className="flex flex-col justify-start gap-8 border border-linegrey/30 h-full p-3">
                     {data.title && data.displayTitle ? (

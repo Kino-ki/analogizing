@@ -16,10 +16,13 @@ gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
 export default function BioPage({ bioData }: BioPageProps) {
   const {
     firstImage,
-    firstText,
+    firstTextfr,
+    firstTexteng,
     secondImage,
-    secondText,
-    optionalText,
+    secondTextfr,
+    secondTexteng,
+    optionalTextfr,
+    optionalTexteng,
     email,
   } = bioData;
 
@@ -41,7 +44,7 @@ export default function BioPage({ bioData }: BioPageProps) {
           trigger: el,
           start: "top 9%",
           endTrigger: "#stop-parallax",
-          end: "-5% 80%",
+          end: "bottom 83%",
           pin: true,
           pinSpacing: true,
           scrub: 2,
@@ -76,15 +79,29 @@ export default function BioPage({ bioData }: BioPageProps) {
                   alt="biography image 1"
                   width={2500}
                   height={1000}
+                  priority
+                  fetchPriority="high"
                   className="lg:object-cover object-contain lg:object-bottom-right w-auto h-full  "
                 />
               </div>
             )}
-            {firstText && (
-              <div className=" w-[80%] lg:w-[35%] flex my-auto lg:px-0 px-10 md:px-16  xl:leading-9 ">
-                <PortableText value={firstText} />
-              </div>
-            )}
+            <div
+              id="stop-parallax"
+              className="flex flex-col my-auto gap-5  lg:w-[35%] lg:px-0 px-5 md:px-10"
+            >
+              {firstTextfr && (
+                <div className="  flex w-[85%] lg:w-full xl:leading-9 text-start">
+                  <PortableText value={firstTextfr} />
+                </div>
+              )}
+              {firstTexteng && (
+                <div className="  flex justify-end xl:leading-9 text-end ">
+                  <div className="w-[90%] lg:w-full">
+                    <PortableText value={firstTexteng} />
+                  </div>
+                </div>
+              )}
+            </div>
 
             <div
               ref={(el) => {
@@ -100,13 +117,15 @@ export default function BioPage({ bioData }: BioPageProps) {
                   alt="biography image 2"
                   width={2500}
                   height={1000}
+                  priority
+                  fetchPriority="high"
                   className="object-cover object-bottom-left h-full  "
                 />
               )}
             </div>
           </section>
 
-          <section className="flex lg:hidden pt-10 md:pt-20">
+          <section className="flex lg:hidden ">
             {email && (
               <div className="flex flex-col gap-6 w-full ">
                 <p className="text-darkgrey text-xl md:text-2xl flex items-center">
@@ -119,31 +138,39 @@ export default function BioPage({ bioData }: BioPageProps) {
               </div>
             )}
           </section>
-          <section className="lg:hidden flex justify-start w-[80%] px-10 md:px-16  ">
-            {optionalText && (
-              <div className="  h-full lg:hidden flex flex-col justify-center pt-10 md:pt-20 lg:leading-8 xl:leading-10  ">
-                <PortableText value={optionalText} />
-              </div>
-            )}
+          <section className="lg:hidden flex justify-start  px-5 md:px-10  ">
+            <div className="flex flex-col gap-5 justify-center pt-10 md:pt-20">
+              {optionalTextfr && (
+                <div className="  h-full lg:hidden flex w-[85%]  lg:leading-8 xl:leading-10  ">
+                  <PortableText value={optionalTextfr} />
+                </div>
+              )}
+              {optionalTexteng && (
+                <div className="  h-full lg:hidden flex justify-end  lg:leading-8 xl:leading-10  text-end">
+                  <div className="w-[90%]">
+                    <PortableText value={optionalTexteng} />
+                  </div>
+                </div>
+              )}
+            </div>
           </section>
-          <section className=" flex flex-col gap-10 pt-[2rem] lg:flex-row lg:justify-around lg:px-[3.19rem]  lg:pt-[1rem] xl:pt-[2rem] h-fit ">
-            <div
-              id="stop-parallax"
-              className="lg:w-[50%] pt-8 h-fit   flex justify-center"
-            >
+          <section className=" flex flex-col gap-10 pt-[2rem] lg:flex-row lg:justify-around lg:px-[3.19rem]  lg:pt-[3rem] xl:pt-[5rem] h-fit ">
+            <div className="lg:w-[50%] pt-8 h-fit   flex justify-center">
               {secondImage && (
                 <div className=" w-[80%] md:w-[80%] lg:w-[80%] md:h-[90svh] flex justify-center">
                   <Image
                     src={secondImage}
                     width={1000}
                     height={900}
+                    priority
+                    fetchPriority="high"
                     alt="second bio image"
                     className=" object-contain  "
                   />
                 </div>
               )}
             </div>
-            <div className=" px-10 md:px-24 lg:px-0 lg:w-[50%] lg:pr-[7rem] ">
+            <div className=" px-5 md:px-10  lg:px-0 lg:w-[60%] lg:pr-[7rem] ">
               <div className="flex flex-col lg:gap-12 xl:gap-20  h-full">
                 <div className="lg:flex hidden justify-center">
                   {email && (
@@ -153,17 +180,30 @@ export default function BioPage({ bioData }: BioPageProps) {
                     </div>
                   )}
                 </div>
-
-                {secondText && (
-                  <div className="">
-                    <PortableText value={secondText} />
-                  </div>
-                )}
-                {optionalText && (
-                  <div className="  h-full hidden lg:flex flex-col justify-center pb-20  lg:leading-8 xl:leading-10 px-10 ">
-                    <PortableText value={optionalText} />
-                  </div>
-                )}
+                <div className="flex flex-col gap-5">
+                  {secondTextfr && (
+                    <div className="">
+                      <PortableText value={secondTextfr} />
+                    </div>
+                  )}
+                  {secondTexteng && (
+                    <div className="text-end">
+                      <PortableText value={secondTexteng} />
+                    </div>
+                  )}
+                </div>
+                <div className="hidden lg:flex  flex-col gap-5 ">
+                  {optionalTextfr && (
+                    <div className="  h-full  lg:leading-8  px-10 md:px-0">
+                      <PortableText value={optionalTextfr} />
+                    </div>
+                  )}
+                  {optionalTexteng && (
+                    <div className="  h-full   text-end lg:leading-8  px-10 md:px-0 ">
+                      <PortableText value={optionalTexteng} />
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
           </section>

@@ -30,7 +30,7 @@ export default function HomeItem({
       href={href}
       onPointerMove={onPointerMove}
       onMouseLeave={onMouseLeave}
-      className={`flex flex-col justify-around  lg:justify-between items-center lg:w-1/3  lg:h-full h-1/3 lg:py-10 overflow-hidden ${divClass} `}
+      className={`flex flex-col justify-evenly  lg:justify-between items-center lg:w-1/3   lg:h-full h-1/3 lg:py-10 overflow-hidden ${divClass} `}
     >
       <MarqueeRow textArr={textArr} hovered={hovered} />
       <div

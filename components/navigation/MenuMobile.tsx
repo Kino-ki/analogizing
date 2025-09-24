@@ -1,9 +1,9 @@
 "use client";
 
 import menuburger from "@/public/images/icons/navburger.svg";
-import cross from "@/public/images/icons/mobilemenucross.svg";
+import cross from "@/public/images/icons/cross.svg";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 
 type MenuItem = {
@@ -25,6 +25,15 @@ export default function MobileMenu({ bgimage, menuItems }: MobileMenuProps) {
   const closeMenu = () => {
     setIsOpen(false);
   };
+  useEffect(() => {
+    if (isOpen) {
+      document.body.classList.add("overflow-hidden");
+    } else {
+      document.body.classList.remove("overflow-hidden");
+    }
+
+    return () => document.body.classList.remove("overflow-hidden");
+  }, [isOpen]);
   return (
     <div className="relative">
       <section
@@ -32,7 +41,6 @@ export default function MobileMenu({ bgimage, menuItems }: MobileMenuProps) {
       >
         <div
           className={`flex ${pathname.includes("/biography") || pathname.includes("/gallery") ? "justify-between " : "justify-end"}  px-1`}
-          onClick={openMenu}
         >
           {(pathname.includes("/biography") ||
             pathname.includes("/gallery")) && (
@@ -45,33 +53,56 @@ export default function MobileMenu({ bgimage, menuItems }: MobileMenuProps) {
                   : ""}
             </div>
           )}
-          <div className="flex flex-col justify-end w-24 h-10 md:w-32  items-end relative">
+          <button
+            type="button"
+            onClick={openMenu}
+            className="flex flex-col justify-end w-24 h-10 md:w-32  items-end relative"
+          >
             <Image src={menuburger} fill alt="burger icon" />
-          </div>
+          </button>
         </div>
       </section>
       {isOpen && (
-        <section
-          className=" w-screen h-screen z-30 fixed inset-0 bg-cover "
-          style={{ backgroundImage: `url(${bgimage})` }}
-        >
-          <div className="bg-lightgrey/30 md:bg-lightgrey/20 w-full h-full flex flex-col gap-10 md:gap-16">
-            <div onClick={closeMenu} className="flex justify-end p-5">
-              <Image src={cross} width={50} height={50} alt="cross" />
-            </div>
-            <div className=" w-full md:h-full px-2 ">
-              <ul className="  flex flex-col justify-start md:h-full  gap-4 md:gap-6  ">
-                {menuItems.map((item, i) => (
-                  <li
-                    className="bg-lightgrey py-6 md:py-10 shadow-2xl shadow-darkgrey "
-                    key={i}
-                  >
-                    <a className="flex justify-center  " href={item.href}>
-                      <p className="text-6xl">{item.content}</p>
-                    </a>
-                  </li>
-                ))}
-              </ul>
+        <section className=" w-screen min-h-screen inset-0 z-50 fixed overflow-y-auto">
+          <div className=" w-full h-full relative ">
+            <Image
+              src={bgimage}
+              alt="menu background"
+              fill
+              priority
+              fetchPriority="high"
+              className=" object-cover -z-10 "
+            />
+            <div className="bg-darkgrey/30  w-full z-10 flex flex-col gap-6 md:gap-16">
+              <button
+                type="button"
+                onClick={closeMenu}
+                className="flex justify-end pr-5"
+              >
+                <Image
+                  src={cross}
+                  width={60}
+                  height={60}
+                  alt="cross"
+                  className="opacity-90"
+                />
+              </button>
+              <div className=" w-full md:h-full px-2 md:px-6 ">
+                <ul className="  flex flex-col justify-start md:h-full  gap-4 md:gap-6  ">
+                  {menuItems.map((item, i) => (
+                    <li
+                      className="bg-lightgrey focus:bg-darkgrey transition-colors ease-in-out py-6 md:py-8 shadow-2xl shadow-darkgrey "
+                      key={i}
+                    >
+                      <a className="flex justify-center  " href={item.href}>
+                        <p className="text-darkgrey font-urbanist uppercase tracking-wider font-semibold  text-6xl md:text-8xl">
+                          {item.content}
+                        </p>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
         </section>

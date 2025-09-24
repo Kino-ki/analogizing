@@ -2,12 +2,13 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
+import ScrollSmoother from "gsap/dist/ScrollSmoother";
 
 type HomeFigureProps = {
   hovered: boolean;
 };
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
 
 export default function HomeLine({ hovered }: HomeFigureProps) {
   const RectRef = useRef<SVGLineElement | null>(null);

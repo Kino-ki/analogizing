@@ -2,12 +2,13 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import ScrollTrigger from "gsap/ScrollTrigger";
+import ScrollSmoother from "gsap/dist/ScrollSmoother";
 
 type HomeFigureProps = {
   hovered: boolean;
 };
 
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
 
 export default function HomeRect({ hovered }: HomeFigureProps) {
   const lineRef = useRef<SVGRectElement | null>(null);
@@ -106,7 +107,7 @@ export default function HomeRect({ hovered }: HomeFigureProps) {
     <svg
       viewBox="0 0 400 400"
       fill="none"
-      className=" lg:w-full h-full mx-auto "
+      className=" lg:w-full h-full mx-auto overflow-visible"
     >
       <rect
         ref={lineRef}

@@ -75,7 +75,7 @@ export default function WorksDetailsDisplay({
 
   return (
     <div className="flex flex-col">
-      <div className=" flex flex-col gap-20  h-fit py-[3rem] md:py-[6rem] lg:py-[8.5rem] px-6 md:px-10  lg:gap-[10rem]  lg:pl-[2.5rem]  xl:gap-[20rem] xl:px-[5.5rem]  ">
+      <div className=" flex flex-col gap-20  h-fit py-[3rem] md:py-[6rem] lg:py-[8.5rem] px-6 md:px-10  lg:gap-[10rem]  lg:pl-[2.5rem]  xl:gap-[20rem]  2xl:px-[5.5rem]  ">
         {data ? (
           data.map((work, index) => (
             <section
@@ -115,14 +115,16 @@ export default function WorksDetailsDisplay({
                     <p className="h-[2rem] "></p>
                   )}
                 </div>
-                <div className="lg:hidden flex ">
+                <div className="lg:hidden flex justify-center ">
                   {work.projectImage && (
-                    <div className="relative w-[90svw]  flex flex-col justify-center bg-red-100  ">
+                    <div className="relative w-[90%]   flex flex-col justify-center  ">
                       <Image
                         src={work.projectImage}
                         alt={work.title}
+                        priority
+                        fetchPriority="high"
                         width={800}
-                        height={0}
+                        height={100}
                         className="object-contain "
                       />
                     </div>
@@ -163,6 +165,8 @@ export default function WorksDetailsDisplay({
                       src={work.projectImage}
                       alt={work.title}
                       fill
+                      priority
+                      fetchPriority="high"
                       className="object-contain lg:object-top-right xl:object-top-left "
                     />
                   </div>

@@ -1,11 +1,14 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import gsap from "gsap";
+import ScrollTrigger from "gsap/dist/ScrollTrigger";
+import ScrollSmoother from "gsap/dist/ScrollSmoother";
 
 type HomeFigureProps = {
   hovered: boolean;
 };
 
+gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
 export default function HomeCube({ hovered }: HomeFigureProps) {
   const upperrightRef = useRef(null);
   const middlerightRef = useRef(null);
