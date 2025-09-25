@@ -8,13 +8,13 @@ import { usePathname } from "next/navigation";
 export default function NavigationGal() {
   const pathname = usePathname();
   return (
-    <div>
+    <div className="fixed bottom-16 md:bottom-16 lg:top-8 left-0 z-10">
       {pathname.includes("works") && (
-        <div className="border border-l-0 border-darkgrey/60 flex w-[16.0625rem] h-[3.5rem] bg-lightgrey lg:bg-[#E0E0E0] lg:shadow-sm">
-          <div className="w-[35%]  "></div>
-          <div className="flex w-[60%] justify-around items-center">
+        <div className="border border-l-0 border-darkgrey/60 flex w-[12rem] h-[3rem] md:w-[16.0625rem] md:h-[3.5rem] bg-lightgrey lg:bg-[#E0E0E0] lg:shadow-sm">
+          <div className="md:w-[35%] w-1 "></div>
+          <div className="flex md:w-[60%] w-full md:justify-around justify-evenly items-center">
             <a href="/gallery/3D">
-              <div className="w-11 h-11 relative  ">
+              <div className=" w-8 h-8 md:w-11 md:h-11 relative  ">
                 <Image
                   src={cube}
                   fill
@@ -24,7 +24,7 @@ export default function NavigationGal() {
               </div>
             </a>
             <a href="/gallery/1D">
-              <div className="w-11 h-11 relative ">
+              <div className=" w-8 h-8 md:w-11 md:h-11 relative ">
                 <Image
                   src={line}
                   fill
@@ -34,7 +34,7 @@ export default function NavigationGal() {
               </div>
             </a>
             <a href="/gallery/2D">
-              <div className="w-10 h-10 relative  ">
+              <div className=" w-7 h-7 md:w-10 md:h-10 relative  ">
                 <Image
                   src={rectangle}
                   fill
