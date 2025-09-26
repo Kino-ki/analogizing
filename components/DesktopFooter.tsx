@@ -14,7 +14,7 @@ export default function DesktopFooter() {
     try {
       await navigator.clipboard.writeText("analogizing@gmail.com");
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000); // reset after 2s
+      setTimeout(() => setCopied(false), 2000);
     } catch (err) {
       console.error("Failed to copy", err);
     }
