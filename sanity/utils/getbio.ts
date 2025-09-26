@@ -2,9 +2,8 @@ import { groq } from "next-sanity";
 import { BioTypes } from "@/types/bioTypes";
 import { client } from "../client";
 
+const options = { next: { revalidate: 30 } };
 export async function getbio(): Promise<BioTypes[]> {
-  const options = { next: { revalidate: 30 } };
-
   const res = await client.fetch(
     groq`*[_type == "biography"] {
   _id,
@@ -24,3 +23,15 @@ export async function getbio(): Promise<BioTypes[]> {
 
   return res;
 }
+
+export async function biolastupdate () {
+  const res = await client.fetch(
+    groq`*[_type == "biography"]  {
+      _updatedAt,
+    } `,
+    {},
+    options
+  );
+  return res[0];
+}
+

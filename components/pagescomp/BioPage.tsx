@@ -1,11 +1,12 @@
 "use client";
 import { BioTypes } from "@/types/bioTypes";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { PortableText } from "next-sanity";
 import Image from "next/image";
 import gsap from "gsap";
 import ScrollSmoother from "gsap/dist/ScrollSmoother";
 import ScrollTrigger from "gsap/dist/ScrollTrigger";
+import { Tooltip } from "react-tooltip";
 
 type BioPageProps = {
   bioData: BioTypes;
@@ -58,7 +59,17 @@ export default function BioPage({ bioData }: BioPageProps) {
       mm.kill();
     };
   }, []);
+  const [copied, setCopied] = useState<boolean>(false);
 
+  const ClipboardCopy = async () => {
+    try {
+      await navigator.clipboard.writeText("analogizing@gmail.com");
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch (err) {
+      console.error("Failed to copy", err);
+    }
+  };
   return (
     <div className=" lg:text-lg xl:text-xl pb-10 lg:pb-12 xl:pb-20 ">
       <h1 className="text-lightgrey">Biography</h1>
@@ -133,7 +144,13 @@ export default function BioPage({ bioData }: BioPageProps) {
                   courriel:
                 </p>
                 <div className="border shadow-lg mx-2 md:mx-8 border-darkgrey/80 flex py-5  justify-center">
-                  <p className=" text-xl md:text-2xl ">{email} </p>
+                  <p
+                    onClick={ClipboardCopy}
+                    data-tooltip-id="home-email"
+                    className=" text-xl md:text-2xl "
+                  >
+                    {email}{" "}
+                  </p>
                 </div>
               </div>
             )}
@@ -176,7 +193,13 @@ export default function BioPage({ bioData }: BioPageProps) {
                   {email && (
                     <div className="flex flex-col gap-1">
                       <p className="text-darkgrey xl:text-xl">courriel:</p>
-                      <p className=" lg:text-xl xl:text-3xl">{email} </p>
+                      <p
+                        onClick={ClipboardCopy}
+                        data-tooltip-id="home-email"
+                        className=" lg:text-xl xl:text-3xl cursor-pointer hover:underline "
+                      >
+                        {email}{" "}
+                      </p>
                     </div>
                   )}
                 </div>
@@ -207,6 +230,19 @@ export default function BioPage({ bioData }: BioPageProps) {
               </div>
             </div>
           </section>
+          <Tooltip
+            id="home-email"
+            isOpen={copied}
+            content="adresse copiée"
+            place="top-end"
+            style={{
+              backgroundColor: "#D9D9D9",
+              color: "#000000",
+              fontFamily: "campton",
+              borderRadius: "25px",
+              fontSize: "1rem",
+            }}
+          />
         </div>
       ) : (
         <div>données non disponibles</div>

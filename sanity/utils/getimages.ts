@@ -69,3 +69,15 @@ export async function getimagebyslug(slug: string): Promise<ProjectBySlug[]> {
 
   return res;
 }
+
+export async function imglastupdate() {
+  const res = await client.fetch(
+    groq`*[_type == "2d"] | order(_updatedAt desc) {
+      _updatedAt,
+    } `,
+    {},
+    options
+  );
+
+  return res[0];
+}

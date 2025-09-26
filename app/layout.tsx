@@ -4,11 +4,15 @@ import NavigationGal from "@/components/navigation/NavigationGal";
 import Menu from "@/components/navigation/Menu";
 import DesktopFooter from "@/components/DesktopFooter";
 import { Analytics } from "@vercel/analytics/next";
+import "react-tooltip/dist/react-tooltip.css";
 
 export const metadata: Metadata = {
   title: "Analogizing | Multidisciplinary Queer Artist in Montreal",
   description:
     "Discover the work of Analogizing, a queer multidisciplinary artist in Montreal exploring collage, poetry, translation, and sculpture.",
+  alternates: {
+    canonical: "https://analogizing.art",
+  },
   openGraph: {
     title: "Analogizing | Artist portfolio",
     description:
@@ -36,6 +40,7 @@ export default function RootLayout({
           <div id="smooth-content">
             <main className="">
               {children}
+              
               <Analytics />
             </main>
           </div>

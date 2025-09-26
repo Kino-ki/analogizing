@@ -8,18 +8,10 @@
   from { transform: translateX(0); }
   to { transform: translateX(-20%); }
 }
-/* @-webkit-keyframes marquee {
-  0% {
-    transform: translateX(100vw);
-  }
-100% {
-    transform: translateX(-100vw);
-  }
-} */
+
 .animate-marquee {
    white-space: nowrap;
   animation: marquee 10s linear infinite;
-  /* -webkit-animation: marquee 25s linear infinite; */
 }
 @font-face {
   font-family: Urbanist;
@@ -46,7 +38,7 @@
 
 }
 
-@media (prefers-color-scheme: dark) {
+@media () {
   :root {
     --background: #E5E5E5;
     --foreground: #000000;

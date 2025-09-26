@@ -56,7 +56,7 @@ export default function MobileMenu({ bgimage, menuItems }: MobileMenuProps) {
           <button
             type="button"
             onClick={openMenu}
-            className="flex flex-col justify-end w-24 h-10 md:w-32  items-end relative"
+            className="flex flex-col justify-end w-24 h-10 md:w-32  items-end relative cursor-pointer"
           >
             <Image src={menuburger} fill alt="burger icon" />
           </button>

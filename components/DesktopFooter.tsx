@@ -4,6 +4,7 @@ import insta from "@/public/images/icons/instagram.png";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { Tooltip } from "react-tooltip";
 
 export default function DesktopFooter() {
   const pathname = usePathname();
@@ -29,9 +30,10 @@ export default function DesktopFooter() {
           onClick={ClipboardCopy}
           type="button"
           aria-label="Copy email address to clipboard"
-          className="text-sm  lg:text-base flex flex-col justify-center hover:underline"
+          data-tooltip-id="email"
+          className="text-sm  lg:text-base flex flex-col justify-center hover:underline cursor-pointer"
         >
-          {copied ? "adresse copiée!" : "analogizing@gmail.com"}
+          analogizing@gmail.com
         </button>
         <a
           href={"https://www.instagram.com/ana.logizing/"}
@@ -41,6 +43,19 @@ export default function DesktopFooter() {
           <Image src={insta} alt="instagram logo" width={30} height={30} />
         </a>
       </div>
+      <Tooltip
+        id="email"
+        isOpen={copied}
+        content="adresse copiée"
+        place="top-end"
+        style={{
+          backgroundColor: "#D9D9D9",
+          color: "#000000",
+          fontFamily: "campton",
+          borderRadius: "25px",
+          fontSize: "1rem",
+        }}
+      />
     </div>
   );
 }

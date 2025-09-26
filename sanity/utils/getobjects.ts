@@ -48,3 +48,15 @@ export async function getobjectdetails(): Promise<ProjectBySlug[]> {
 
   return res;
 }
+
+export async function objlastupdate() {
+  const res = await client.fetch(
+    groq`*[_type == "3d"] | order(_updatedAt desc) {
+      _updatedAt,
+    } `,
+    {},
+    options
+  );
+
+  return res[0];
+}

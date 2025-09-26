@@ -29,7 +29,7 @@ export default function FiltersBar({
                   value={category}
                   onClick={() => handleFilter(category)}
                   className={[
-                    "tracking-widest leading-5 pt-2 text-nowrap font-urbanist font-n transition-colors ease-in-out duration-150 hover:text-black",
+                    "tracking-widest leading-5 pt-2 text-nowrap font-urbanist font-n transition-colors ease-in-out duration-150 hover:text-black cursor-pointer",
                     // Active if explicitly selected, OR if we're in "all" mode and this is the page's "All" label
                     category.toLowerCase() === selected.toLowerCase() ||
                     (selected === "all" &&

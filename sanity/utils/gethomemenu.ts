@@ -32,3 +32,15 @@ export async function getmenu(): Promise<MenuTypes[]> {
   );
   return res;
 }
+
+export async function homelastupdate() {
+  const res = await client.fetch(
+    groq`*[_type == "home"]  {
+        _updatedAt,
+      } `,
+    {},
+    options
+  );
+
+  return res[0];
+}

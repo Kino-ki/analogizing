@@ -3,7 +3,10 @@
 import cross from "@/public/images/icons/cross.svg";
 import menuburger from "@/public/images/icons/navburger.svg";
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import MenuFigures from "./MenuFigures";
+import { useMousePosition } from "../MousePosition";
+import gsap from "gsap";
 
 type MenuItem = {
   href: string;
@@ -16,6 +19,9 @@ type DesktopMenuProps = {
 
 export default function DesktopMenu({ bgimage, menuItems }: DesktopMenuProps) {
   const [isOpen, setIsOpen] = useState<boolean>(false);
+  const [itemHovered, setItemHovered] = useState<string | null>(null);
+  const yPosition = useMousePosition(isOpen);
+  const figureRef = useRef<HTMLDivElement>(null);
 
   const openMenu = () => {
     setIsOpen(true);
@@ -33,15 +39,30 @@ export default function DesktopMenu({ bgimage, menuItems }: DesktopMenuProps) {
 
     return () => document.body.classList.remove("overflow-hidden");
   }, [isOpen]);
+
+  const handleMouseMove = (e: string) => {
+    setItemHovered(e);
+  };
+  useEffect(() => {
+    if (!figureRef.current) return;
+
+    // Animate to the new Y position smoothly
+    gsap.to(figureRef.current, {
+      y: yPosition.y - 150, // move to mouse Y
+      duration: 0.1, // smoothness
+      ease: "power1.out",
+    });
+  }, [yPosition]); // runs every time mouse Y changes
+
   return (
-    <div className="relative">
+    <div className="relative overflow-hidden">
       <section>
-        <div onClick={openMenu}>
+        <div onClick={openMenu} className="cursor-pointer">
           <Image src={menuburger} width={128} height={100} alt="burger icon" />
         </div>
       </section>
       {isOpen && (
-        <section className=" w-screen h-screen fixed inset-0 z-50 flex justify-between backdrop-blur-lg overflow-y-auto ">
+        <section className=" w-screen h-screen fixed inset-0 z-50 flex justify-between backdrop-blur-lg overflow-y-auto xl:overflow-y-hidden ">
           <div className="bg-lightgrey flex flex-col  w-[90%] h-[95%]  ">
             <div className=" h-screen w-1/2 absolute right-0 bottom-0  ">
               <Image
@@ -66,7 +87,10 @@ export default function DesktopMenu({ bgimage, menuItems }: DesktopMenuProps) {
                     >
                       <a className="  " href={item.href}>
                         {" "}
-                        <p className=" transition-colors text-darkgrey hover:text-black uppercase tracking-wider  px-40 ">
+                        <p
+                          onMouseMove={() => handleMouseMove(item.content)}
+                          className=" transition-colors text-darkgrey hover:text-black uppercase tracking-wider  px-40 "
+                        >
                           {item.content}{" "}
                         </p>
                       </a>
@@ -85,7 +109,16 @@ export default function DesktopMenu({ bgimage, menuItems }: DesktopMenuProps) {
             className="flex flex-col  items-center justify-start pr-10 z-50 "
             onClick={closeMenu}
           >
-            <Image src={cross} alt="cross" width={100} height={100} />
+            <Image
+              src={cross}
+              alt="cross"
+              width={100}
+              height={100}
+              className="cursor-pointer"
+            />
+            <div ref={figureRef} className=" absolute right-[42%] z-20 ">
+              <MenuFigures itemHovered={itemHovered} />
+            </div>
           </div>
         </section>
       )}

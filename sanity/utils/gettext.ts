@@ -68,3 +68,15 @@ export async function gettextbyslug(slug: string): Promise<ProjectBySlug[]> {
 
   return res;
 }
+
+export async function txtlastupdate() {
+  const res = await client.fetch(
+    groq`*[_type == "1d"] | order(_updatedAt desc) {
+      _updatedAt,
+    } `,
+    {},
+    options
+  );
+
+  return res[0];
+}
