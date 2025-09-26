@@ -3,10 +3,17 @@ import "./globals.css";
 import NavigationGal from "@/components/navigation/NavigationGal";
 import Menu from "@/components/navigation/Menu";
 import DesktopFooter from "@/components/DesktopFooter";
+import { Analytics } from "@vercel/analytics/next";
 
 export const metadata: Metadata = {
-  title: "Analogizing",
-  description: "Analogizing artist portfolio",
+  title: "Analogizing | Multidisciplinary Queer Artist in Montreal",
+  description:
+    "Discover the work of Analogizing, a queer multidisciplinary artist in Montreal exploring collage, poetry, translation, and sculpture.",
+  openGraph: {
+    title: "Analogizing | Artist portfolio",
+    description:
+      "Analogizing is a queer artist based in Montreal whose practice spans collage, poetry, translation, and sculpture. Explore a portfolio that blends languages, forms, and identities into unique contemporary art.",
+  },
 };
 
 export default function RootLayout({
@@ -27,7 +34,10 @@ export default function RootLayout({
             </div>
           </header>
           <div id="smooth-content">
-            <main className="">{children}</main>
+            <main className="">
+              {children}
+              <Analytics />
+            </main>
           </div>
           <footer className="">
             <DesktopFooter />{" "}
