@@ -55,7 +55,7 @@ export default function GalleryLayout({
         };
       });
       return () => {
-        mm.revert(); // kills everything when component unmounts
+        mm.revert(); 
       };
     }
   }, []);
