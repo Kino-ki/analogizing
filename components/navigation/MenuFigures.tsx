@@ -6,16 +6,16 @@ type MenuFiguresProps = {
 
 export default function MenuFigures({ itemHovered }: MenuFiguresProps) {
   return (
-    <div>
+    <div className="">
       {itemHovered?.toLowerCase() === "txt" && (
         <svg
           viewBox="0 0 400 400"
-          className="w-[90%] xl:w-full overflow-visible rotate-[1.91rad]"
+          className="w-[90%] xl:w-full overflow-visible rotate-[1.91rad] "
         >
           <line
             x1="0"
             y1="200"
-            x2="400"
+            x2="300"
             y2="200"
             stroke="black"
             strokeWidth="4"
@@ -25,16 +25,16 @@ export default function MenuFigures({ itemHovered }: MenuFiguresProps) {
       {itemHovered?.toLowerCase() === "img" && (
         <svg
           viewBox="0 0 400 400"
-          fill="none"
+          fill="#E5E5E5"
           className=" lg:w-full h-full mx-auto overflow-visible"
         >
           <rect
             x="50"
             y="50"
-            width="300"
-            height="300"
+            width="200"
+            height="200"
             stroke="black"
-            strokeWidth="4"
+            strokeWidth="3"
           />
         </svg>
       )}
@@ -53,7 +53,7 @@ export default function MenuFigures({ itemHovered }: MenuFiguresProps) {
                 height="24"
                 fill="#E5E5E5"
                 stroke="#191919"
-                strokeWidth={2}
+                strokeWidth={1.5}
                 transform="skewY(30)"
               />
               <rect
@@ -61,6 +61,7 @@ export default function MenuFigures({ itemHovered }: MenuFiguresProps) {
                 height="24"
                 fill="#E5E5E5"
                 stroke="#191919"
+                strokeWidth={1}
                 transform="skewY(-30) translate(21 24.3)"
               />
               <rect
@@ -68,7 +69,7 @@ export default function MenuFigures({ itemHovered }: MenuFiguresProps) {
                 height="21"
                 fill="#E5E5E5"
                 stroke="#191919"
-                strokeWidth={2}
+                strokeWidth={1}
                 transform="scale(1.41,.81) rotate(45) translate(0 -21)"
               />
             </g>
@@ -78,34 +79,12 @@ export default function MenuFigures({ itemHovered }: MenuFiguresProps) {
           <use href="#cube" x="80" y="124" />
           <use href="#cube" x="122" y="124" />
           <use href="#cube" x="101" y="136" />
-          <use href="#cube" x="59" y="136" />
-          <use href="#cube" x="143" y="136" />
-          <use href="#cube" x="122" y="148" />
-          <use href="#cube" x="80" y="148" />
-          <use href="#cube" x="101" y="160" />
 
-          {/* -------------middle -------------------------- */}
+          {/* -------------top -------------------------- */}
 
           <use href="#cube" x="101" y="88" />
           <use href="#cube" x="80" y="100" />
           <use href="#cube" x="122" y="100" />
-          <use href="#cube" x="101" y="112" />
-          <use href="#cube" x="59" y="112" />
-          <use href="#cube" x="143" y="112" />
-          <use href="#cube" x="122" y="124" />
-          <use href="#cube" x="80" y="124" />
-          <use href="#cube" x="101" y="136" />
-
-          {/* -------------upper -------------------------- */}
-
-          <use href="#cube" x="101" y="64" />
-          <use href="#cube" x="80" y="76" />
-          <use href="#cube" x="122" y="76" />
-          <use href="#cube" x="101" y="88" />
-          <use href="#cube" x="59" y="88" />
-          <use href="#cube" x="143" y="88" />
-          <use href="#cube" x="122" y="100" />
-          <use href="#cube" x="80" y="100" />
           <use href="#cube" x="101" y="112" />
         </svg>
       )}

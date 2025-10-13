@@ -6,6 +6,12 @@ export const imagesSchema = defineType({
   type: "document",
   fields: [
     defineField({
+      name: "order",
+      title: "Ordre",
+      type: "number",
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
       name: "title",
       title: "Titre",
 
@@ -38,7 +44,6 @@ export const imagesSchema = defineType({
       options: {
         list: [
           { title: "collage", value: "collage" },
-          { title: "impression", value: "impression" },
           { title: "dessin", value: "dessin" },
           { title: "photographie", value: "photographie" },
         ],
@@ -76,5 +81,27 @@ export const imagesSchema = defineType({
       type: "array",
       of: [{ type: "block" }],
     }),
+  ],
+  orderings: [
+    {
+      title: "Ordre, Nouveau",
+      name: "newOrder",
+      by: [
+        {
+          field: "order",
+          direction: "desc",
+        },
+      ],
+    },
+    {
+      title: "Ordre, Ancien",
+      name: "oldOrder",
+      by: [
+        {
+          field: "order",
+          direction: "desc",
+        },
+      ],
+    },
   ],
 });

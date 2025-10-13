@@ -8,9 +8,10 @@ const options = { next: { revalidate: 30 } };
 
 export async function getobjects(): Promise<ProjectTypes[]> {
   const res = await client.fetch(
-    groq`*[_type == "3d"]  | order(_createdAt desc) {
+    groq`*[_type == "3d"]  | order(order desc) {
   _id,
   _createdAt,
+  order,
   title,
   "slug"  : slug.current,
   displayTitle,
@@ -30,9 +31,10 @@ export async function getobjects(): Promise<ProjectTypes[]> {
 
 export async function getobjectdetails(): Promise<ProjectBySlug[]> {
   const res = await client.fetch(
-    groq`*[_type == "3d"]   | order(_createdAt desc){
+    groq`*[_type == "3d"]   | order(  order desc){
   _id,
   _createdAt,
+  order,
   title,
   "slug"  : slug.current,
   displayTitle,

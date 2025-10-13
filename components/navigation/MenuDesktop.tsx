@@ -40,7 +40,7 @@ export default function DesktopMenu({ bgimage, menuItems }: DesktopMenuProps) {
     return () => document.body.classList.remove("overflow-hidden");
   }, [isOpen]);
 
-  const handleMouseMove = (e: string) => {
+  const handleMouseMove = (e: string | null) => {
     setItemHovered(e);
   };
   useEffect(() => {
@@ -63,7 +63,7 @@ export default function DesktopMenu({ bgimage, menuItems }: DesktopMenuProps) {
       </section>
       {isOpen && (
         <section className=" w-screen h-screen fixed inset-0 z-50 flex justify-between backdrop-blur-lg overflow-y-auto xl:overflow-y-hidden ">
-          <div className="bg-lightgrey flex flex-col  w-[90%] h-[95%]  ">
+          <div className="bg-lightgrey flex flex-col  w-[90%] h-full  ">
             <div className=" h-screen w-1/2 absolute right-0 bottom-0  ">
               <Image
                 src={bgimage}
@@ -71,26 +71,25 @@ export default function DesktopMenu({ bgimage, menuItems }: DesktopMenuProps) {
                 fill
                 priority
                 fetchPriority="high"
-                className="   object-contain xl:object-cover 2xl:object-bottom-right lg:object-cover "
+                className="object-contain xl:object-cover 2xl:object-bottom-right lg:object-cover"
               />{" "}
             </div>
             <div
               id="filter"
-              className=" bg-lightgrey/30 w-[95svw] inset-0 flex font-urbanist text-7xl z-10   absolute "
+              className=" bg-lightgrey/30 w-full inset-0 flex font-urbanist text-7xl z-10   absolute "
             >
               <div className="   pl-5 w-full h-full  flex flex-col ">
-                <ul className="flex flex-col justify-between w-[58%] pt-16 gap-10">
+                <ul className="flex flex-col justify-between w-[58%] pt-10 2xl:pt-16 ">
                   {menuItems.map((item, i) => (
                     <li
+                      onMouseMove={() => handleMouseMove(item.content)}
+                      onMouseLeave={() => handleMouseMove(null)}
                       key={i}
-                      className="border-b border-darkgrey/50  hover:border-black/50 pb-5 transition-colors"
+                      className="border-b border-darkgrey/50  hover:border-black/50 pb-5 lg:py-6 2xl:py-6 transition-colors "
                     >
                       <a className="  " href={item.href}>
                         {" "}
-                        <p
-                          onMouseMove={() => handleMouseMove(item.content)}
-                          className=" transition-colors text-darkgrey hover:text-black uppercase tracking-wider  px-40 "
-                        >
+                        <p className=" transition-colors text-darkgrey hover:text-black uppercase tracking-wider  px-40 ">
                           {item.content}{" "}
                         </p>
                       </a>
@@ -116,7 +115,10 @@ export default function DesktopMenu({ bgimage, menuItems }: DesktopMenuProps) {
               height={100}
               className="cursor-pointer"
             />
-            <div ref={figureRef} className=" absolute right-[42%] z-20 ">
+            <div
+              ref={figureRef}
+              className=" absolute right-[42%] z-20 pointer-events-none "
+            >
               <MenuFigures itemHovered={itemHovered} />
             </div>
           </div>

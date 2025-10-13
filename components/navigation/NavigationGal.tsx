@@ -8,7 +8,7 @@ import { usePathname } from "next/navigation";
 export default function NavigationGal() {
   const pathname = usePathname();
   return (
-    <div className="fixed bottom-16 md:bottom-16 lg:top-8 left-0 z-10">
+    <div className="fixed bottom-16 md:bottom-16 lg:top-8 left-0 z-10 h-fit ">
       {pathname.includes("works") && (
         <div className="border border-l-0 border-darkgrey/60 flex w-[12rem] h-[3rem] md:w-[16.0625rem] md:h-[3.5rem] bg-lightgrey lg:bg-[#E0E0E0] lg:shadow-sm">
           <div className="md:w-[35%] w-1 "></div>

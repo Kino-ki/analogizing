@@ -92,6 +92,7 @@ export default function GalleryGrid({
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     alt={data.title}
+                    className="object-cover"
                   />
                 ) : (
                   <div className="flex flex-col justify-start gap-8 border border-linegrey/30 h-full p-3">

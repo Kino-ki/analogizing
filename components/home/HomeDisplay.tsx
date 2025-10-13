@@ -117,13 +117,13 @@ export default function HomeDisplay({
           />
         )}
         <div className="h-[100svh] w-[100svw] bg-lightgrey/10 flex lg:flex-col lg:justify-end z-10">
-          <div className="flex lg:flex-row flex-col w-full justify-between py-20 lg:px-6 2xl:px-10  font-urbanist pb-[3rem] ">
-            <div className=" flex flex-col w-full gap-8 lg-gap-4 xl:gap-6 justify-center">
-              <h1 className="flex justify-center lg:justify-start md:text-8xl  text-7xl pt-1 pb-3 md:pb-4 lg:py-0 bg-lightgrey lg:bg-transparent">
+          <div className="flex  flex-col w-full justify-between py-20   font-urbanist pb-[3rem] ">
+            <div className=" flex flex-col w-full  gap-8 lg-gap-4 xl:gap-6 justify-center">
+              <h1 className="lg:px-6 2xl:px-16  flex justify-center lg:justify-start md:text-8xl  text-7xl pt-1 pb-3 md:pb-4 bg-lightgrey  lg:w-fit ">
                 {" "}
                 {h1}{" "}
               </h1>
-              <h2 className="text-xl md:text-2xl lg:text-3xl xl:text-4xl xl:px-6 2xl:px-10 py-2 lg:py-0 bg-lightgrey lg:bg-transparent w-[45%] md:w-[35%] lg:w-full flex ">
+              <h2 className="text-xl lg:px-6 2xl:px-10 md:text-2xl lg:text-3xl xl:text-4xl xl:px-6 py-2  bg-lightgrey w-[45%] md:w-[35%] lg:w-fit flex ">
                 <span className="lg:hidden w-[20%] h-[1px] my-auto bg-black "></span>{" "}
                 {name}
               </h2>
@@ -132,7 +132,7 @@ export default function HomeDisplay({
               <h3
                 onClick={ClipboardCopy}
                 data-tooltip-id="email"
-                className="flex justify-end font-light text-2xl md:text-3xl  xl:text-4xl px-2 lg:px-0 w-[75%] md:w-1/2  xl:px-6 2xl:px-10 lg:bg-transparent lg:py-0 py-2  bg-lightgrey lg:text-darkgrey h-fit hover:underline cursor-pointer"
+                className="lg:px-6 2xl:px-10 flex justify-end font-light text-2xl md:text-3xl xl:text-4xl px-2 w-[75%] md:w-1/2  lg:w-fit py-2  bg-lightgrey lg:text-darkgrey h-fit hover:underline cursor-pointer"
               >
                 {email}
               </h3>

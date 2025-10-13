@@ -6,6 +6,12 @@ export const textSchema = defineType({
   type: "document",
   fields: [
     defineField({
+      name: "order",
+      title: "Ordre",
+      type: "number",
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
       name: "title",
       title: "Titre",
 
@@ -74,5 +80,27 @@ export const textSchema = defineType({
       type: "array",
       of: [{ type: "block" }],
     }),
+  ],
+  orderings: [
+    {
+      title: "Ordre, Nouveau",
+      name: "newOrder",
+      by: [
+        {
+          field: "order",
+          direction: "desc",
+        },
+      ],
+    },
+    {
+      title: "Ordre, Ancien",
+      name: "oldOrder",
+      by: [
+        {
+          field: "order",
+          direction: "desc",
+        },
+      ],
+    },
   ],
 });
