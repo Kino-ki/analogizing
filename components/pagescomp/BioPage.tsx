@@ -105,8 +105,10 @@ export default function BioPage({ bioData }: BioPageProps) {
                   <PortableText value={firstTextfr} />
                 </div>
               )}
+              {/* <span className="w-[75%] mx-auto h-[1px] my-4 bg-darkgrey/30"></span> */}
+
               {firstTexteng && (
-                <div className="  flex justify-end xl:leading-9 text-end ">
+                <div className="  flex justify-end xl:leading-9 text-end text-[#191919] ">
                   <div className="w-[90%] lg:w-full">
                     <PortableText value={firstTexteng} />
                   </div>
@@ -162,6 +164,8 @@ export default function BioPage({ bioData }: BioPageProps) {
                   <PortableText value={optionalTextfr} />
                 </div>
               )}
+              {/* <span className="w-[75%] mx-auto h-[1px] my-4 bg-darkgrey/30"></span> */}
+
               {optionalTexteng && (
                 <div className="  h-full lg:hidden flex justify-end  lg:leading-8 xl:leading-10  text-end">
                   <div className="w-[90%]">
@@ -174,7 +178,7 @@ export default function BioPage({ bioData }: BioPageProps) {
           <section className=" flex flex-col gap-10 pt-[2rem] lg:flex-row lg:justify-around lg:px-[3.19rem]  lg:pt-[3rem] xl:pt-[5rem] h-fit ">
             <div className="lg:w-[50%] pt-8 h-fit   flex justify-center">
               {secondImage && (
-                <div className=" w-[80%] md:w-[80%] lg:w-[80%] md:h-[90svh] flex justify-center">
+                <div className=" w-[80%] md:w-[80%] xl:w-[90%] md:h-[90svh] flex justify-center">
                   <Image
                     src={secondImage}
                     width={1000}
@@ -187,7 +191,7 @@ export default function BioPage({ bioData }: BioPageProps) {
                 </div>
               )}
             </div>
-            <div className=" px-5 md:px-10  lg:px-0 lg:w-[60%] lg:pr-[7rem] ">
+            <div className=" px-5 md:px-10  lg:px-0 lg:w-[60%] lg:pr-[5rem] 2xl:pr-[7rem] ">
               <div className="flex flex-col lg:gap-12 xl:gap-20  h-full">
                 <div className="lg:flex hidden justify-center">
                   {email && (
@@ -209,20 +213,24 @@ export default function BioPage({ bioData }: BioPageProps) {
                       <PortableText value={secondTextfr} />
                     </div>
                   )}
+                  {/* <span className="w-[50%] mx-auto h-[1px] my-2 bg-darkgrey/30"></span> */}
+
                   {secondTexteng && (
-                    <div className="text-end">
+                    <div className="text-end text-[#191919] ">
                       <PortableText value={secondTexteng} />
                     </div>
                   )}
                 </div>
-                <div className="hidden lg:flex  flex-col gap-5 ">
+                <div className="hidden lg:flex pt-10 flex-col gap-5 ">
                   {optionalTextfr && (
                     <div className="  h-full  lg:leading-8  px-10 md:px-0">
                       <PortableText value={optionalTextfr} />
                     </div>
                   )}
+                  {/* <span className="w-[50%] mx-auto h-[1px] my-2 bg-darkgrey/30"></span> */}
+
                   {optionalTexteng && (
-                    <div className="  h-full   text-end lg:leading-8  px-10 md:px-0 ">
+                    <div className="  h-full   text-end lg:leading-8  px-10 md:px-0 text-[#191919] ">
                       <PortableText value={optionalTexteng} />
                     </div>
                   )}

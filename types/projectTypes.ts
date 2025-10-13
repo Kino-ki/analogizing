@@ -3,10 +3,10 @@ import { PortableTextBlock } from "next-sanity";
 export type ProjectTypes = {
   _id: string;
   _createdAt: Date;
+  order: number;
   title: string;
   slug: string;
   displayTitle: boolean;
-
   creationDate: string;
   categories: string;
   thumbnailImage: string;
@@ -16,6 +16,7 @@ export type ProjectTypes = {
 export type ProjectBySlug = {
   _id: string;
   _createdAt: Date;
+  order: number;
   title: string;
   slug: string;
   displayTitle: boolean;
