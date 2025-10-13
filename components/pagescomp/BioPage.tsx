@@ -105,10 +105,10 @@ export default function BioPage({ bioData }: BioPageProps) {
                   <PortableText value={firstTextfr} />
                 </div>
               )}
-              {/* <span className="w-[75%] mx-auto h-[1px] my-4 bg-darkgrey/30"></span> */}
+              <span className="w-[75%] mx-auto h-[1px] my-4 bg-darkgrey/30"></span>
 
               {firstTexteng && (
-                <div className="  flex justify-end xl:leading-9 text-end text-[#191919] ">
+                <div className="  flex justify-end xl:leading-9 text-end ">
                   <div className="w-[90%] lg:w-full">
                     <PortableText value={firstTexteng} />
                   </div>
@@ -164,7 +164,7 @@ export default function BioPage({ bioData }: BioPageProps) {
                   <PortableText value={optionalTextfr} />
                 </div>
               )}
-              {/* <span className="w-[75%] mx-auto h-[1px] my-4 bg-darkgrey/30"></span> */}
+              <span className="w-[75%] mx-auto h-[1px] my-4 bg-darkgrey/30"></span>
 
               {optionalTexteng && (
                 <div className="  h-full lg:hidden flex justify-end  lg:leading-8 xl:leading-10  text-end">
@@ -213,10 +213,10 @@ export default function BioPage({ bioData }: BioPageProps) {
                       <PortableText value={secondTextfr} />
                     </div>
                   )}
-                  {/* <span className="w-[50%] mx-auto h-[1px] my-2 bg-darkgrey/30"></span> */}
+                  <span className="w-[50%] mx-auto h-[1px] my-2 bg-darkgrey/30"></span>
 
                   {secondTexteng && (
-                    <div className="text-end text-[#191919] ">
+                    <div className="text-end ">
                       <PortableText value={secondTexteng} />
                     </div>
                   )}
@@ -227,10 +227,10 @@ export default function BioPage({ bioData }: BioPageProps) {
                       <PortableText value={optionalTextfr} />
                     </div>
                   )}
-                  {/* <span className="w-[50%] mx-auto h-[1px] my-2 bg-darkgrey/30"></span> */}
+                  <span className="w-[50%] mx-auto h-[1px] my-2 bg-darkgrey/30"></span>
 
                   {optionalTexteng && (
-                    <div className="  h-full   text-end lg:leading-8  px-10 md:px-0 text-[#191919] ">
+                    <div className="  h-full   text-end lg:leading-8  px-10 md:px-0  ">
                       <PortableText value={optionalTexteng} />
                     </div>
                   )}
