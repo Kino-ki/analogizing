@@ -7,16 +7,16 @@ import { Analytics } from "@vercel/analytics/next";
 import "react-tooltip/dist/react-tooltip.css";
 
 export const metadata: Metadata = {
-  title: "Analogizing | Multidisciplinary Queer Artist in Montreal",
+  title: "Analogizing | Multidisciplinary Artist in Montreal",
   description:
-    "Discover the work of Analogizing, a queer multidisciplinary artist in Montreal exploring collage, poetry, translation, and sculpture.",
+    "Discover the work of Analogizing, a multidisciplinary artist in Montreal exploring collage, poetry, translation, and sculpture.",
   alternates: {
     canonical: "https://analogizing.art",
   },
   openGraph: {
     title: "Analogizing | Artist portfolio",
     description:
-      "Analogizing is a queer artist based in Montreal whose practice spans collage, poetry, translation, and sculpture. Explore a portfolio that blends languages, forms, and identities into unique contemporary art.",
+      "Analogizing is an artist based in Montreal whose practice spans collage, poetry, translation, and sculpture. Explore a portfolio that blends languages, forms, and identities into unique contemporary art.",
   },
 };
 
