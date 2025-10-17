@@ -44,7 +44,7 @@ export const objectsSchema = defineType({
       options: {
         list: [
           { title: "sculpture", value: "sculpture" },
-          { title: "autre", value: "autre" },
+          { title: "objet", value: "objet" },
         ],
       },
       validation: (rule) => rule.required(),
