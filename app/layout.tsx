@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     url: "https://analogizing.art",
     images: [
       {
-        url: "https://analogizing.art/og-image.png",
+        url: "https://analogizing.art/images/og-image.png",
         width: 1500,
         height: 1500,
         alt: "Analogizing Portfolio | Creative Research Translation",
