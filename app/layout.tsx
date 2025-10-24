@@ -59,6 +59,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <meta
+          name="google-site-verification"
+          content="63kVKzQ2edxBr-HDnaK2jLXsuNqAkVG184aN1WyNR5E"
+        />
+      </head>
       <body className="font-campton md:text-2xl relative ">
         <div id="smooth-wrapper relative">
           <header className="">
