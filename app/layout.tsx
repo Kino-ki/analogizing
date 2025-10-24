@@ -9,14 +9,33 @@ import "react-tooltip/dist/react-tooltip.css";
 export const metadata: Metadata = {
   title: "Analogizing Portfolio | Creative Reseach Translation ",
   description:
-    "Discover the work of Analogizing, a multidisciplinary artist in Montreal exploring collage, poetry, translation, and sculpture.",
+    "Analogizing is Loïs Crémier's portfolio of visual arts, research and translation.",
+  keywords: [
+    "montreal",
+    "france",
+    "art",
+    "portfolio",
+    "visual arts",
+    "arts visuels",
+    "quebec",
+    "research",
+    "recherche",
+    "collage",
+    "collages",
+    "photo",
+    "photography",
+    "photographie",
+    "translation",
+    "traduction",
+    "analogizing",
+  ],
   alternates: {
     canonical: "https://analogizing.art",
   },
   openGraph: {
     title: "Analogizing Portfolio | Creative Reseach Translation",
     description:
-      "Analogizing is an artist based in Montreal whose practice spans collage, poetry, translation, and sculpture. Explore a portfolio that blends languages, forms, and identities into unique contemporary art.",
+      " Analogizing is Loïs Crémier's portfolio of visual arts, research and translation.",
   },
 };
 
@@ -40,7 +59,7 @@ export default function RootLayout({
           <div id="smooth-content">
             <main className="">
               {children}
-              
+
               <Analytics />
             </main>
           </div>
