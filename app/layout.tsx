@@ -5,7 +5,6 @@ import Menu from "@/components/navigation/Menu";
 import DesktopFooter from "@/components/DesktopFooter";
 import { Analytics } from "@vercel/analytics/next";
 import "react-tooltip/dist/react-tooltip.css";
-import { url } from "inspector";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://analogizing.art"),
@@ -45,7 +44,9 @@ export const metadata: Metadata = {
     url: "https://analogizing.art",
     images: [
       {
-        url: "/og-image.png",
+        url: "https://analogizing.art/og-image.png",
+        width: 1500,
+        height: 1500,
         alt: "Analogizing Portfolio | Creative Research Translation",
       },
     ],
