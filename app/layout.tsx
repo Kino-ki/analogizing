@@ -5,11 +5,16 @@ import Menu from "@/components/navigation/Menu";
 import DesktopFooter from "@/components/DesktopFooter";
 import { Analytics } from "@vercel/analytics/next";
 import "react-tooltip/dist/react-tooltip.css";
+import { url } from "inspector";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://analogizing.art"),
   title: "Analogizing Portfolio | Creative Reseach Translation ",
   description:
     "Analogizing is Loïs Crémier's portfolio of visual arts, research and translation.",
+  icons: {
+    icon: "/images/icons/favicon.svg",
+  },
   keywords: [
     "montreal",
     "france",
@@ -36,6 +41,14 @@ export const metadata: Metadata = {
     title: "Analogizing Portfolio | Creative Reseach Translation",
     description:
       " Analogizing is Loïs Crémier's portfolio of visual arts, research and translation.",
+    type: "website",
+    url: "https://analogizing.art",
+    images: [
+      {
+        url: "/og-image.png",
+        alt: "Analogizing Portfolio | Creative Research Translation",
+      },
+    ],
   },
 };
 
