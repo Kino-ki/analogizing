@@ -9,14 +9,15 @@ type HomeFigureProps = {
 };
 
 gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
+
 export default function HomeCube({ hovered }: HomeFigureProps) {
-  const upperrightRef = useRef(null);
-  const middlerightRef = useRef(null);
-  const upperUpRef = useRef(null);
-  const secondUpperUpRef = useRef(null);
-  const bottomDownref = useRef(null);
-  const middleLeftRef = useRef(null);
-  const cubeRef = useRef(null);
+  const upperrightRef = useRef<SVGUseElement | null>(null);
+  const middlerightRef = useRef<SVGUseElement | null>(null);
+  const upperUpRef = useRef<SVGUseElement | null>(null);
+  const secondUpperUpRef = useRef<SVGUseElement | null>(null);
+  const bottomDownref = useRef<SVGUseElement | null>(null);
+  const middleLeftRef = useRef<SVGUseElement | null>(null);
+  const cubeRef = useRef<SVGSVGElement | null>(null);
   const tlRef = useRef<gsap.core.Timeline | null>(null);
   useEffect(() => {
     if (!cubeRef.current) return;
@@ -109,81 +110,64 @@ export default function HomeCube({ hovered }: HomeFigureProps) {
         );
     });
 
-    // ---------- Hover / Touch Timeline ----------
-    mm.add("(min-width: 1024px)", () => {
-      tlRef.current = gsap
-        .timeline({ paused: true })
-        .fromTo(
-          upperrightRef.current,
-          { attr: { x: 101 } },
-          { attr: { x: 130 }, duration: 1, ease: "power2.out" },
-          0
-        )
-        .fromTo(
-          upperUpRef.current,
-          { attr: { y: 88 } },
-          { attr: { y: 40 }, duration: 1.5, ease: "power2.out" },
-          0
-        )
-        .fromTo(
-          secondUpperUpRef.current,
-          { attr: { y: 100 } },
-          { attr: { y: 60 }, duration: 0.3, ease: "power2.out" },
-          0
-        )
-        .fromTo(
-          bottomDownref.current,
-          { attr: { y: 136 } },
-          { attr: { y: 165 }, duration: 0.8, ease: "power2.out" },
-          0
-        )
-        .fromTo(
-          middleLeftRef.current,
-          { attr: { x: 122 } },
-          { attr: { x: 92 }, duration: 0.5, ease: "power2.out" },
-          0
-        );
-    });
-    mm.add("(max-width: 1023px)", () => {
-      tlRef.current = gsap
-        .timeline({ paused: true })
-        .fromTo(
-          upperrightRef.current,
-          { attr: { x: 101 } },
-          { attr: { x: 153 }, duration: 2, ease: "power2.out" },
-          0
-        )
-        .fromTo(
-          upperUpRef.current,
-          { attr: { y: 88 } },
-          { attr: { y: 50 }, duration: 1, ease: "power2.out" },
-          0
-        )
-        .fromTo(
-          secondUpperUpRef.current,
-          { attr: { y: 100 } },
-          { attr: { y: 70 }, duration: 1.5, ease: "power2.out" },
-          0
-        )
-        .fromTo(
-          bottomDownref.current,
-          { attr: { y: 136 } },
-          { attr: { y: 156 }, duration: 0.5, ease: "power2.out" },
-          0
-        )
-        .fromTo(
-          middleLeftRef.current,
-          { attr: { x: 122 } },
-          { attr: { x: 92 }, duration: 0.5, ease: "power2.out" },
-          0
-        );
-    });
-
     return () => mm.revert(); // cleanup everything on unmount
   }, []);
 
   useEffect(() => {
-    if (!tlRef.current) return;
+    const upperRight = upperrightRef.current;
+    const upperUp = upperUpRef.current;
+    const secondUpperUp = secondUpperUpRef.current;
+    const bottomDown = bottomDownref.current;
+    const middleLeft = middleLeftRef.current;
+
+    if (
+      !upperRight ||
+      !upperUp ||
+      !secondUpperUp ||
+      !bottomDown ||
+      !middleLeft
+    ) {
+      return;
+    }
+
+    const mm = gsap.matchMedia();
+
+    mm.add("(min-width: 1024px)", () => {
+      tlRef.current = gsap
+        .timeline({ paused: true })
+        .to(upperRight, { x: 29, duration: 1, ease: "power2.out" }, 0)
+        .to(upperUp, { y: -48, duration: 1.5, ease: "power2.out" }, 0)
+        .to(
+          secondUpperUp,
+          { y: -40, duration: 0.3, ease: "power2.out" },
+          0
+        )
+        .to(bottomDown, { y: 29, duration: 0.8, ease: "power2.out" }, 0)
+        .to(middleLeft, { x: -30, duration: 0.5, ease: "power2.out" }, 0);
+    });
+
+    mm.add("(max-width: 1023px)", () => {
+      tlRef.current = gsap
+        .timeline({ paused: true })
+        .to(upperRight, { x: 52, duration: 2, ease: "power2.out" }, 0)
+        .to(upperUp, { y: -38, duration: 1, ease: "power2.out" }, 0)
+        .to(
+          secondUpperUp,
+          { y: -30, duration: 1.5, ease: "power2.out" },
+          0
+        )
+        .to(bottomDown, { y: 20, duration: 0.5, ease: "power2.out" }, 0)
+        .to(middleLeft, { x: -30, duration: 0.5, ease: "power2.out" }, 0);
+    });
+
+    return () => {
+      tlRef.current?.kill();
+      tlRef.current = null;
+      mm.revert();
+    };
+  }, []);
+
+  useEffect(() => {
     if (hovered) {
       tlRef.current?.play();
     } else {

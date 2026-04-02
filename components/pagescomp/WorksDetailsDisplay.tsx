@@ -120,8 +120,6 @@ export default function WorksDetailsDisplay({
                     <Image
                       src={work.projectImage}
                       alt={work.title}
-                      priority
-                      fetchPriority="high"
                       width={800}
                       height={100}
                       className="object-contain "
@@ -162,8 +160,6 @@ export default function WorksDetailsDisplay({
                     src={work.projectImage}
                     alt={work.title}
                     fill
-                    priority
-                    fetchPriority="high"
                     className="object-contain lg:object-top-right xl:object-top-left pointer-events-none"
                   />
                 </div>

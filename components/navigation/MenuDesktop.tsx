@@ -69,8 +69,6 @@ export default function DesktopMenu({ bgimage, menuItems }: DesktopMenuProps) {
                 src={bgimage}
                 alt="background menu image"
                 fill
-                priority
-                fetchPriority="high"
                 className="object-contain xl:object-cover 2xl:object-bottom-right lg:object-cover"
               />{" "}
             </div>

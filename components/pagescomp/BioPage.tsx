@@ -90,8 +90,6 @@ export default function BioPage({ bioData }: BioPageProps) {
                   alt="biography image 1"
                   width={2500}
                   height={1000}
-                  priority
-                  fetchPriority="high"
                   className="lg:object-cover object-contain lg:object-bottom-right w-auto h-full pointer-events-none "
                 />
               </div>
@@ -130,8 +128,6 @@ export default function BioPage({ bioData }: BioPageProps) {
                   alt="biography image 2"
                   width={2500}
                   height={1000}
-                  priority
-                  fetchPriority="high"
                   className="object-cover object-bottom-left h-full pointer-events-none "
                 />
               )}
@@ -183,8 +179,6 @@ export default function BioPage({ bioData }: BioPageProps) {
                     src={secondImage}
                     width={1000}
                     height={900}
-                    priority
-                    fetchPriority="high"
                     alt="second bio image"
                     className=" object-contain pointer-events-none "
                   />

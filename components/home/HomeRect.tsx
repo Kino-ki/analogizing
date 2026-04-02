@@ -12,6 +12,7 @@ gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
 
 export default function HomeRect({ hovered }: HomeFigureProps) {
   const lineRef = useRef<SVGRectElement | null>(null);
+  const hoverGroupRef = useRef<SVGGElement | null>(null);
   const tlRef = useRef<gsap.core.Timeline | null>(null);
 
   useEffect(() => {
@@ -56,24 +57,31 @@ export default function HomeRect({ hovered }: HomeFigureProps) {
       );
     });
 
-    // ---------- Hover / Touch Timeline ----------
+    return () => mm.revert(); // cleanup on unmount
+  }, []);
+
+  useEffect(() => {
+    const hoverGroup = hoverGroupRef.current;
+    if (!hoverGroup) return;
+
+    const mm = gsap.matchMedia();
+
     mm.add("(min-width: 1024px)", () => {
       tlRef.current = gsap
         .timeline({ paused: true })
-        .fromTo(
-          lineRef.current,
-          { attr: { x: 50, y: 50, width: 300, height: 300 } },
-          {
-            attr: { x: 65, y: 65, width: 270, height: 270 }, // shrink
-            duration: 0.5,
-            ease: "power3.inOut",
-          }
-        )
+        .to(hoverGroup, {
+          scale: 0.9,
+          transformOrigin: "50% 50%",
+          svgOrigin: "200 200",
+          duration: 0.5,
+          ease: "power3.inOut",
+        })
         .to(
-          lineRef.current,
+          hoverGroup,
           {
             rotation: 45,
             transformOrigin: "50% 50%",
+            svgOrigin: "200 200",
             duration: 1,
             ease: "power2.out",
           },
@@ -82,18 +90,20 @@ export default function HomeRect({ hovered }: HomeFigureProps) {
     });
 
     mm.add("(max-width: 1023px)", () => {
-      tlRef.current = gsap.timeline({ paused: true }).fromTo(
-        lineRef.current,
-        { attr: { x: 50, y: 50, width: 300, height: 300 } },
-        {
-          attr: { x: 65, y: 65, width: 270, height: 270 },
-          duration: 0.5,
-          ease: "power3.inOut",
-        }
-      );
+      tlRef.current = gsap.timeline({ paused: true }).to(hoverGroup, {
+        scale: 0.9,
+        transformOrigin: "50% 50%",
+        svgOrigin: "200 200",
+        duration: 0.5,
+        ease: "power3.inOut",
+      });
     });
 
-    return () => mm.revert(); // cleanup on unmount
+    return () => {
+      tlRef.current?.kill();
+      tlRef.current = null;
+      mm.revert();
+    };
   }, []);
 
   useEffect(() => {
@@ -109,15 +119,17 @@ export default function HomeRect({ hovered }: HomeFigureProps) {
       fill="none"
       className=" lg:w-full h-full mx-auto overflow-visible"
     >
-      <rect
-        ref={lineRef}
-        x="50"
-        y="50"
-        width="300"
-        height="300"
-        stroke="black"
-        strokeWidth="4"
-      />
+      <g ref={hoverGroupRef}>
+        <rect
+          ref={lineRef}
+          x="50"
+          y="50"
+          width="300"
+          height="300"
+          stroke="black"
+          strokeWidth="4"
+        />
+      </g>
     </svg>
   );
 }

@@ -86,8 +86,6 @@ export default function GalleryGrid({
               <div className="w-[18.2794rem] h-[26.25rem] relative ">
                 {data.thumbnailImage ? (
                   <Image
-                    priority
-                    fetchPriority="high"
                     src={data.thumbnailImage}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"

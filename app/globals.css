@@ -13,29 +13,22 @@
    white-space: nowrap;
   animation: marquee 10s linear infinite;
 }
-@font-face {
-  font-family: Urbanist;
-    font-style: normal;
-  font-weight: 200 700;
-  font-display: swap;
-  src: url("/fonts/Urbanist-VariableFont_wght.ttf");
-}
-
-@font-face {
-  font-family: Campton;
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/CamptonBook.otf");
-}
 
 @theme  {
 --color-lightgrey : #E5E5E5;
 --color-darkgrey : #666666;
 --color-linegrey : #C3C0C0;
---font-urbanist : Urbanist;
---font-campton : Campton;
+--font-urbanist : var(--font-urbanist-local), sans-serif;
+--font-campton : var(--font-campton-local), sans-serif;
 
+}
+
+.font-urbanist {
+  font-family: var(--font-urbanist-local), sans-serif;
+}
+
+.font-campton {
+  font-family: var(--font-campton-local), sans-serif;
 }
 
 @media () {

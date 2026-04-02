@@ -1,10 +1,35 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
 import NavigationGal from "@/components/navigation/NavigationGal";
 import Menu from "@/components/navigation/Menu";
 import DesktopFooter from "@/components/DesktopFooter";
 import { Analytics } from "@vercel/analytics/next";
 import "react-tooltip/dist/react-tooltip.css";
+
+const urbanist = localFont({
+  src: [
+    {
+      path: "../public/fonts/Urbanist-VariableFont_wght.ttf",
+      weight: "200 700",
+      style: "normal",
+    },
+  ],
+  variable: "--font-urbanist-local",
+  display: "swap",
+});
+
+const campton = localFont({
+  src: [
+    {
+      path: "../public/fonts/CamptonBook.otf",
+      weight: "400",
+      style: "normal",
+    },
+  ],
+  variable: "--font-campton-local",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://analogizing.art"),
@@ -66,8 +91,10 @@ export default function RootLayout({
           content="63kVKzQ2edxBr-HDnaK2jLXsuNqAkVG184aN1WyNR5E"
         />
       </head>
-      <body className="font-campton md:text-2xl relative ">
-        <div id="smooth-wrapper relative">
+      <body
+        className={`${urbanist.variable} ${campton.variable} font-campton md:text-2xl relative`}
+      >
+        <div id="smooth-wrapper">
           <header className="">
             <div className="">
               <NavigationGal />

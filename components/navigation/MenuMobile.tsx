@@ -69,8 +69,6 @@ export default function MobileMenu({ bgimage, menuItems }: MobileMenuProps) {
               src={bgimage}
               alt="menu background"
               fill
-              priority
-              fetchPriority="high"
               className=" object-cover -z-10 "
             />
             <div className="bg-darkgrey/30  w-full z-10 flex flex-col gap-6 md:gap-16">
